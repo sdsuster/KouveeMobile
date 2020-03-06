@@ -1,3 +1,11 @@
 <resources>
-    <string name="app_name">WayS</string>
+    <string name="app_name">Kouvee</string>
+    <string name="copyright">\u00A9 2019 Kouvee - P3L</string>
+
+    <string name="login">Login</string>
+    <string name="register">Daftar</string>
+
+    <!--    Login Page      -->
+    <string name="username">Username</string>
+    <string name="password">Password</string>
 </resources>

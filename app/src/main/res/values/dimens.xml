@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="cardRadius">12dp</dimen>
+    <dimen name="cardElevation">4dp</dimen>
+
+    <dimen name="padding">8dp</dimen>
+    <dimen name="mediumPadding">16dp</dimen>
+    <dimen name="largePadding">32dp</dimen>
+
+    <dimen name="smallMargin">4dp</dimen>
+    <dimen name="margin">8dp</dimen>
+    <dimen name="mediumMargin">16dp</dimen>
+    <dimen name="largeMargin">32dp</dimen>
+    <dimen name="extraLargeMargin">48dp</dimen>
+</resources>

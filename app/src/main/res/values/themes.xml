@@ -5,7 +5,30 @@
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorSecondaryVariant">@color/colorSecondaryDark</item>
+
+        <item name="colorError">@color/colorError</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorOnBackground">@color/colorOnBackground</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="materialButtonOutlinedStyle">@style/AppTheme.PrimaryButton</item>
+        <item name="textInputStyle">@style/AppTheme.EditText</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/AppTheme.ShapeAppearance.SmallComponent</item>
     </style>
 
+    <style name="AppTheme.PrimaryButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+
+    </style>
+    <style name="AppTheme.EditText" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+
+    </style>
+
+    <style name="AppTheme.ShapeAppearance.SmallComponent" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">8dp</item>
+    </style>
 </resources>
