@@ -126,7 +126,9 @@ public class AnimalSizeFormFragment extends Fragment implements FormValidation, 
             }
         });
 
-        nameTL.getEditText().setText(object.getName());
+        if(object != null){
+            nameTL.getEditText().setText(object.getName());
+        }
     }
 
     @Override
