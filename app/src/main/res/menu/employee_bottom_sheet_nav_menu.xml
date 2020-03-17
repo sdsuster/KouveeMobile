@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item android:title="Hewan" android:icon="@drawable/ic_pets_black_24dp">
+            <menu>
+                <item
+                    android:title="Jenis"
+                    android:icon="@drawable/ic_line_style_black_24dp"
+                    android:id="@+id/animal_type">
+                </item>
+                <item
+                    android:title="Ukuran"
+                    android:icon="@drawable/ic_format_size_black_24dp"
+                    android:id="@+id/animal_size">
+                </item>
+                <item
+                    android:title="Hewan"
+                    android:icon="@drawable/ic_pets_black_24dp"
+                    android:id="@+id/animal">
+                </item>
+            </menu>
+        </item>
+    </group>
+    <group android:checkableBehavior="none">
+        <item android:title="Produk Layanan" android:icon="@drawable/ic_pets_black_24dp">
+            <menu>
+                <item
+                    android:title="Supplier"
+                    android:icon="@drawable/ic_assistant_black_24dp"
+                    android:id="@+id/supplier">
+                </item>
+                <item
+                    android:title="Produk"
+                    android:icon="@drawable/ic_product_black_24dp"
+                    android:id="@+id/product">
+                </item>
+                <item
+                    android:title="Layanan"
+                    android:icon="@drawable/ic_service_black_24dp"
+                    android:id="@+id/service">
+                </item>
+            </menu>
+        </item>
+    </group>
+    <group android:checkableBehavior="none">
+        <item android:title="Lainnya" android:icon="@drawable/ic_pets_black_24dp">
+            <menu>
+                <item
+                    android:title="Pengadaan Produk"
+                    android:icon="@drawable/ic_add_to_photos_black_24dp"
+                    android:id="@+id/procurement">
+                </item>
+                <item
+                    android:title="Member"
+                    android:icon="@drawable/ic_people_black_24dp"
+                    android:id="@+id/member">
+                </item>
+            </menu>
+        </item>
+    </group>
+</menu>

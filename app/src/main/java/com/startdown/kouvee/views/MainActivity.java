@@ -8,23 +8,45 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputLayout;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.sample.SampleContract;
+import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.people.People;
-import com.startdown.kouvee.presenters.SamplePresenter;
+import com.startdown.kouvee.models.user.User;
+import com.startdown.kouvee.utils.Session;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity implements SampleContract.View {
 
-//    @BindView(R.id.name)
-//    TextView name;
+    @BindView(R.id.user_name)
+    TextInputLayout usernameInput;
+
+    @BindView(R.id.password)
+    TextInputLayout passwordInput;
 
     @BindView(R.id.btn_login)
     MaterialButton materialButton;
 
     SampleContract.Presenter presenter;
+
+    Callback loginRefreshCallback =new Callback<BaseResponse<User>>() {
+        @Override
+        public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
+            startActivity(new Intent(MainActivity.this, EmployeeActivity.class));
+            finish();
+        }
+
+        @Override
+        public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
+
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,8 +54,27 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
         setContentView(R.layout.login_page);
 
         ButterKnife.bind(this);
+        Session.init(this);
 //        new SamplePresenter(this);
+        initView();
+    }
 
+    private void initView(){
+
+        if (Session.isSignedIn()){
+            Session.refresh(loginRefreshCallback);
+        }
+
+        materialButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                String username = usernameInput.getEditText().getText().toString();
+                String password = passwordInput.getEditText().getText().toString();
+
+                Session.login(username, password, loginRefreshCallback);
+            }
+        });
     }
 
     @Override

@@ -13,9 +13,12 @@
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorOnBackground">@color/colorOnBackground</item>
         <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
         <item name="materialButtonOutlinedStyle">@style/AppTheme.PrimaryButton</item>
         <item name="textInputStyle">@style/AppTheme.EditText</item>
+
+        <item name="android:windowContentTransitions">true</item>
 
         <item name="shapeAppearanceSmallComponent">@style/AppTheme.ShapeAppearance.SmallComponent</item>
     </style>
@@ -31,4 +34,37 @@
         <item name="cornerFamily">cut</item>
         <item name="cornerSize">8dp</item>
     </style>
+    <style name="AppTheme.ShapeAppearance.Round" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily"> rounded</item>
+    </style>
+
+    <style name="AppTheme.BottomAppBar" parent="Widget.MaterialComponents.BottomAppBar.PrimarySurface">
+        <item name="actionMenuTextColor">@color/colorOnPrimary</item>
+    </style>
+    <style name="AppTheme.ActionBarStyle" parent="Widget.AppCompat.ActionButton">
+        <item name="android:tint">@color/colorOnPrimary</item>
+    </style>
+    <style name="AppTheme.TopAppBar.TextStyle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="fontFamily">@font/merriweather_bold_italic</item>
+        <item name="fontStyle">italic</item>
+
+    </style>
+    <style name="AppTheme.TopAppBar.Surface" parent="Widget.MaterialComponents.AppBarLayout.Surface">
+    </style>
+
+    <style name="ProgressDialogAlert" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="AppTheme.TextCardComponentTitle" parent="TextAppearance.MaterialComponents.Overline">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:alpha">.1</item>
+    </style>
+
+    <style name="RoundedAlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/rounded_dialog_bg</item>
+    </style>
+
 </resources>

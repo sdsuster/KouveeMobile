@@ -1,7 +1,7 @@
 package com.startdown.kouvee.api.sample;
 
 import com.startdown.kouvee.api.base.BaseService;
-import com.startdown.kouvee.models.animal.AnimalSize;
+import com.startdown.kouvee.models.animal_size.AnimalSize;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.people.People;
 
@@ -14,7 +14,7 @@ import retrofit2.http.Path;
 public interface SampleService  {
 
 
-    String path = "animal-size";
+    String path = "api/animal-size";
 
     @GET(path+"/{id}")
     Call<BaseResponse<AnimalSize>> getById(@Path("id") Long id);

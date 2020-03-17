@@ -6,6 +6,17 @@
     <string name="register">Daftar</string>
 
     <!--    Login Page      -->
+    <string name="sign_in">Masuk</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
+
+    <string name="name">Nama</string>
+
+    <string name="save">Simpan</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="animal_size_name_transition">animal_size_name_transition</string>
+    <string name="animal_size_created_transition">animal_size_created_transition</string>
+    <string name="animal_size_updated_transition">animal_size_updated_transition</string>
 </resources>

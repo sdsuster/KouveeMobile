@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#ffcc80</color>
-    <color name="colorPrimaryLight">#ffffb0</color>
-    <color name="colorPrimaryDark">#ca9b52</color>
+    <color name="colorPrimary">#FFA726</color>
+    <color name="colorPrimaryLight">#FFEE58</color>
+    <color name="colorPrimaryDark">#FF9800</color>
     <color name="colorSecondary">#512da8</color>
     <color name="colorSecondaryLight">#8559da</color>
     <color name="colorSecondaryDark">#140078</color>
@@ -10,10 +10,14 @@
     <color name="colorBackground">#ffffff</color>
     <color name="colorSurface">#ffffff</color>
     <color name="colorError">#b00020</color>
-    <color name="colorOnPrimary">#000000</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
     <color name="colorOnSecondary">#ffffff</color>
-    <color name="colorOnBackground">#000000</color>
+    <color name="colorOnBackground">#FFFFFF</color>
     <color name="colorOnSurface">#000000</color>
     <color name="colorOnError">#000000</color>
     <color name="colorPrimaryBackground">#8559da</color>
+
+    <color name="colorDialogBackground">#F8F8F8</color>
+
+    <color name="white">#fff</color>
 </resources>
