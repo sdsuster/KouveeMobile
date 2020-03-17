@@ -23,6 +23,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
+import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -49,6 +50,10 @@ public class EmployeeActivity extends AppCompatActivity {
                             fragment = new MasterAnimalSizeFragment();
                             break;
                         }
+                        case R.id.animal_type:{
+                            fragment = new MasterAnimalTypeFragment();
+                            break;
+                        }
                     }
                     if(fragment != null){
                         getSupportFragmentManager().beginTransaction()
@@ -59,8 +64,15 @@ public class EmployeeActivity extends AppCompatActivity {
                     }
                     return true;
                 }
+
+
             }, R.id.animal_size
+
+
+
     );
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
