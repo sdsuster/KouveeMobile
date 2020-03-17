@@ -45,7 +45,7 @@ public class EmployeeActivity extends AppCompatActivity {
                 public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                     Fragment fragment = null;
                     switch (item.getItemId()){
-                        case R.id.animal_type:{
+                        case R.id.animal_size:{
                             fragment = new MasterAnimalSizeFragment();
                             break;
                         }
@@ -59,7 +59,7 @@ public class EmployeeActivity extends AppCompatActivity {
                     }
                     return true;
                 }
-            }, R.id.animal_type
+            }, R.id.animal_size
     );
 
     @Override
