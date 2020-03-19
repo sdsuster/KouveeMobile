@@ -15,6 +15,7 @@ import com.squareup.picasso.Picasso;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.models.product.Product;
 import com.startdown.kouvee.models.user.User;
+import com.startdown.kouvee.utils.CurrencyID;
 import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.Session;
@@ -45,7 +46,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
     @Override
     public void onBindViewHolder(@NonNull ProductAdapter.ViewHolder holder, int position) {
         Product product = products.get(position);
-        holder.priceTV.setText("Rp " + String.valueOf(product.getPrice()));
+        holder.priceTV.setText(CurrencyID.format(product.getPrice()));
         holder.nameTV.setText(product.getName());
         holder.stockTV.setText("Stock : " + String.valueOf(product.getStock()));
         holder.supplierTV.setText(product.getSupplier().getName());

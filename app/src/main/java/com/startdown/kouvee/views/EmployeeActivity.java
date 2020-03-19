@@ -106,18 +106,11 @@ public class EmployeeActivity extends AppCompatActivity {
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
         fragment =  new MasterAnimalSizeFragment();
-        fragment =  new MasterAnimalTypeFragment();
-        fragment =  new MasterSupplierFragment();
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.container, fragment, "parent")
                 .commit();
         fragmentActionHandler = (ParentActionHandler) fragment;
 
-        fragment = new MasterProductFragment();
-        getSupportFragmentManager().beginTransaction()
-                .add(R.id.container, fragment, "parent")
-                .commit();
-        fragmentActionHandler = (ParentActionHandler) fragment;
 
         getSupportFragmentManager().addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
             @Override
