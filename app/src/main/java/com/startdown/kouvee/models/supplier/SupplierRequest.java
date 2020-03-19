@@ -13,8 +13,4 @@ public class SupplierRequest {
     private String name;
     private String telephone;
     private String address;
-    private String createdBy;
-    private String updatedBy;
-    private String createdDate;
-    private String updatedDate;
 }
