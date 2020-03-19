@@ -23,6 +23,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
+import com.startdown.kouvee.views.fragments.MasterProductFragment;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -47,6 +48,10 @@ public class EmployeeActivity extends AppCompatActivity {
                     switch (item.getItemId()){
                         case R.id.animal_type:{
                             fragment = new MasterAnimalSizeFragment();
+                            break;
+                        }
+                        case R.id.product:{
+                            fragment = new MasterProductFragment();
                             break;
                         }
                     }
@@ -83,6 +88,12 @@ public class EmployeeActivity extends AppCompatActivity {
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
         fragment =  new MasterAnimalSizeFragment();
+        getSupportFragmentManager().beginTransaction()
+                .add(R.id.container, fragment, "parent")
+                .commit();
+        fragmentActionHandler = (ParentActionHandler) fragment;
+
+        fragment = new MasterProductFragment();
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.container, fragment, "parent")
                 .commit();
