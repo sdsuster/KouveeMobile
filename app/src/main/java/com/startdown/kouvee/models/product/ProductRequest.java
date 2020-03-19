@@ -11,10 +11,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ProductRequest {
     private String name;
+    private Integer supplier;
     private Double price;
-    private Integer totalSold;
-    private Integer stock;
     private String unit;
     private Integer minimum;
-    private String photoUrl;
 }
