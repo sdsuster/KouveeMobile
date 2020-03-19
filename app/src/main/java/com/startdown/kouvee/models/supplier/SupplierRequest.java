@@ -11,6 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class SupplierRequest {
     private String name;
-    private String telephone;
     private String address;
+    private String telephone;
 }

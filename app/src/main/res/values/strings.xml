@@ -11,6 +11,8 @@
     <string name="password">Password</string>
 
     <string name="name">Nama</string>
+    <string name="address">Alamat</string>
+    <string name="telephone">No.Tlp</string>
 
     <string name="save">Simpan</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -23,4 +25,10 @@
     <string name="animal_type_name_transition">animal_type_name_transition</string>
     <string name="animal_type_created_transition">animal_type_created_transition</string>
     <string name="animal_type_updated_transition">animal_type_updated_transition</string>
+
+    <string name="supplier_name_transition">supplier_name_transition</string>
+    <string name="supplier_address_transition">supplier_address_transition</string>
+    <string name="supplier_telephone_transition">supplier_telephone_transition</string>
+    <string name="supplier_created_transition">supplier_created_transition</string>
+    <string name="supplier_updated_transition">supplier_updated_transition</string>
 </resources>

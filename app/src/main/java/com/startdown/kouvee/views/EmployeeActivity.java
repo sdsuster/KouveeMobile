@@ -25,6 +25,7 @@ import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
+import com.startdown.kouvee.views.fragments.MasterSupplierFragment;
 
 
 import butterknife.BindView;
@@ -58,6 +59,10 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.animal_type:{
                             fragment = new MasterAnimalTypeFragment();
+                            break;
+                        }
+                        case R.id.supplier:{
+                            fragment = new MasterSupplierFragment();
                             break;
                         }
                     }
@@ -101,6 +106,8 @@ public class EmployeeActivity extends AppCompatActivity {
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
         fragment =  new MasterAnimalSizeFragment();
+        fragment =  new MasterAnimalTypeFragment();
+        fragment =  new MasterSupplierFragment();
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.container, fragment, "parent")
                 .commit();
