@@ -24,6 +24,8 @@ import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
+import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
+
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -46,12 +48,16 @@ public class EmployeeActivity extends AppCompatActivity {
                 public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                     Fragment fragment = null;
                     switch (item.getItemId()){
-                        case R.id.animal_type:{
+                        case R.id.animal_size:{
                             fragment = new MasterAnimalSizeFragment();
                             break;
                         }
                         case R.id.product:{
                             fragment = new MasterProductFragment();
+                            break;
+                        }
+                        case R.id.animal_type:{
+                            fragment = new MasterAnimalTypeFragment();
                             break;
                         }
                     }
@@ -64,8 +70,15 @@ public class EmployeeActivity extends AppCompatActivity {
                     }
                     return true;
                 }
-            }, R.id.animal_type
+
+
+            }, R.id.animal_size
+
+
+
     );
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

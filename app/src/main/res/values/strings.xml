@@ -19,4 +19,8 @@
     <string name="animal_size_name_transition">animal_size_name_transition</string>
     <string name="animal_size_created_transition">animal_size_created_transition</string>
     <string name="animal_size_updated_transition">animal_size_updated_transition</string>
+
+    <string name="animal_type_name_transition">animal_type_name_transition</string>
+    <string name="animal_type_created_transition">animal_type_created_transition</string>
+    <string name="animal_type_updated_transition">animal_type_updated_transition</string>
 </resources>
