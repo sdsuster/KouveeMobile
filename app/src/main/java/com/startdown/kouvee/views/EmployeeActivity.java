@@ -24,6 +24,7 @@ import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
+import com.startdown.kouvee.views.fragments.MasterSupplierFragment;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -52,6 +53,10 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.animal_type:{
                             fragment = new MasterAnimalTypeFragment();
+                            break;
+                        }
+                        case R.id.supplier:{
+                            fragment = new MasterSupplierFragment();
                             break;
                         }
                     }
