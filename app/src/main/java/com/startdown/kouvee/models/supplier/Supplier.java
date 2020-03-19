@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Supplier extends BaseEntity {
-    private String address;
     private String name;
+    private String address;
     private String telephone;
 
 }

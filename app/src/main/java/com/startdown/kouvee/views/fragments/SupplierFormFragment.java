@@ -131,13 +131,7 @@ public class SupplierFormFragment extends Fragment implements FormValidation, Su
 
         if(object != null){
             nameTL.getEditText().setText(object.getName());
-        }
-
-        if(object != null){
             addressTL.getEditText().setText(object.getAddress());
-        }
-
-        if(object != null){
             telephoneTL.getEditText().setText(object.getTelephone());
         }
     }
@@ -169,7 +163,7 @@ public class SupplierFormFragment extends Fragment implements FormValidation, Su
             addressTL.setError("Tidak boleh kosong");
             valid = false;
         }else if(address.length() > 20){
-            addressTL.setError("Panjang tidak boleh melebihi 20");
+            addressTL.setError("Panjang Alamat tidak boleh melebihi 20");
             valid = false;
         }
         if(InputValidatorHelper.isNullOrEmpty(telephone)){
@@ -191,9 +185,10 @@ public class SupplierFormFragment extends Fragment implements FormValidation, Su
             hideKeyboard();
             loadingDialog.show();
             if(isEdit){
-                presenter.update(this.object.getId(),SupplierRequest.builder().name(name).telephone(telephone).address(address).build());
+                presenter.update(this.object.getId(),
+                        SupplierRequest.builder().name(name).address(address).telephone(telephone).build());
             }else {
-                presenter.store(SupplierRequest.builder().name(name).telephone(telephone).address(address).build());
+                presenter.store(SupplierRequest.builder().name(name).address(address).telephone(telephone).build());
 
             }
         }

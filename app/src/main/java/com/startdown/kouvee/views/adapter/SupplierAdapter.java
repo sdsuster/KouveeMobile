@@ -71,14 +71,18 @@ public class SupplierAdapter extends RecyclerView.Adapter<SupplierAdapter.ViewHo
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder{
-        @BindView(R.id.addressTV)
-        public TextView addressTV;
         @BindView(R.id.nameTV)
         public TextView nameTV;
+
+        @BindView(R.id.addressTV)
+        public TextView addressTV;
+
         @BindView(R.id.telephoneTV)
         public TextView telephoneTV;
+
         @BindView(R.id.createdByTV)
         public TextView createdTV;
+
         @BindView(R.id.layout)
         public MaterialCardView layout;
 

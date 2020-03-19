@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 
 public class SupplierResponse {
-    private String address;
     private String name;
+    private String address;
     private String telephone;
 }

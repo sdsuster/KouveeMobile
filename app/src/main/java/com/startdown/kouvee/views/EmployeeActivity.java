@@ -100,6 +100,8 @@ public class EmployeeActivity extends AppCompatActivity {
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
         fragment =  new MasterAnimalSizeFragment();
+        fragment =  new MasterAnimalTypeFragment();
+        fragment =  new MasterSupplierFragment();
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.container, fragment, "parent")
                 .commit();
