@@ -1,5 +1,7 @@
 package com.startdown.kouvee.presenters;
 
+import android.util.Log;
+
 import com.startdown.kouvee.api.animal_size.AnimalSizeService;
 import com.startdown.kouvee.api.animal_size.AnimalSizeServiceProvider;
 import com.startdown.kouvee.contracts.animal_size.AnimalSizeContract;
@@ -12,6 +14,8 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
 
 public class AnimalSizePresenter implements AnimalSizeContract.Presenter {
     AnimalSizeService sizeService = AnimalSizeServiceProvider.getService();

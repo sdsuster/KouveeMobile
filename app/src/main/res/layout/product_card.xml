@@ -28,6 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:textStyle="bold"
             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
             app:layout_constraintTop_toTopOf="@id/photoProduct"
             app:layout_constraintStart_toEndOf="@+id/photoProduct"/>

@@ -13,6 +13,10 @@
     <string name="name">Nama</string>
     <string name="address">Alamat</string>
     <string name="telephone">No.Tlp</string>
+    <string name="price">Harga</string>
+    <string name="minimum">Minimal Stok</string>
+    <string name="unit">Unit</string>
+    <string name="supplier">Supplier</string>
 
     <string name="save">Simpan</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -21,6 +25,11 @@
     <string name="animal_size_name_transition">animal_size_name_transition</string>
     <string name="animal_size_created_transition">animal_size_created_transition</string>
     <string name="animal_size_updated_transition">animal_size_updated_transition</string>
+
+    <string name="service_name_transition">service_name_transition</string>
+    <string name="service_created_transition">service_created_transition</string>
+    <string name="service_updated_transition">service_updated_transition</string>
+
 
     <string name="animal_type_name_transition">animal_type_name_transition</string>
     <string name="animal_type_created_transition">animal_type_created_transition</string>
@@ -31,4 +40,13 @@
     <string name="supplier_telephone_transition">supplier_telephone_transition</string>
     <string name="supplier_created_transition">supplier_created_transition</string>
     <string name="supplier_updated_transition">supplier_updated_transition</string>
+
+    <string name="product_name_transition">product_name_transition</string>
+    <string name="product_price_transition">product_price_transition</string>
+    <string name="product_total_sold_transition">product_total_sold_transition</string>
+    <string name="product_stock_transition">product_stock_transition</string>
+    <string name="product_unit_transition">product_unit_transition</string>
+    <string name="product_minimum_transition">product_minimum_transition</string>
+    <string name="product_supplier_transition">product_supplier_transition</string>
+    <string name="product_photo_transition">product_photo_transition</string>
 </resources>

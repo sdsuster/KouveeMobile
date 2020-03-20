@@ -217,19 +217,19 @@ public class MasterProductFragment extends Fragment implements ProductContract.V
 
     @Override
     public void onAdd() {
-//        FragmentManager fragmentManager= getFragmentManager();
-//
-//        setExitTransition(null);
-//        FragmentTransaction fragTransaction = fragmentManager.beginTransaction();
-//        fragTransaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
-//                R.anim.slide_out_right, R.anim.slide_in_right);
-//        AnimalSizeFormFragment f = new AnimalSizeFormFragment();
-//        fragTransaction.add(R.id.container, f);
-//        fragTransaction.addToBackStack(getTag());
-//        fragTransaction.commit();
-//
-//        fragmentParentAction = f;
-//        actionMenuId = 0;
+        FragmentManager fragmentManager= getFragmentManager();
+
+        setExitTransition(null);
+        FragmentTransaction fragTransaction = fragmentManager.beginTransaction();
+        fragTransaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
+                R.anim.slide_out_right, R.anim.slide_in_right);
+        ProductFormFragment f = new ProductFormFragment();
+        fragTransaction.add(R.id.container, f);
+        fragTransaction.addToBackStack(getTag());
+        fragTransaction.commit();
+
+        fragmentParentAction = f;
+        actionMenuId = 0;
     }
 
     @Override
@@ -240,40 +240,39 @@ public class MasterProductFragment extends Fragment implements ProductContract.V
 
     @Override
     public void onClick(ProductAdapter.ViewHolder obj, Product product, int position) {
-//        FragmentManager fragmentManager = getFragmentManager();
-//        FragmentTransaction transaction = fragmentManager.beginTransaction();
-//
-////        setExitTransition(TransitionInflater.from(getActivity()).inflateTransition(android.R.transition.fade));
-//
-//
-//        AnimalSizePreviewFragment fragment = AnimalSizePreviewFragment.newInstance(animalSize);
-//
-//        fragment.setSharedElementEnterTransition(new MasterAnimalSizeFragment.DetailsTransition());
-//        fragment.setEnterTransition(new Fade());
-//        setExitTransition(new Fade());
-//        fragment.setSharedElementReturnTransition(new MasterAnimalSizeFragment.DetailsTransition());
-//
-//        fragment.setAllowReturnTransitionOverlap(true);
-//
-//        transaction.addSharedElement(obj.nameTV, getString(R.string.animal_size_name_transition));
-//        transaction.addSharedElement(obj.createdTV, getString(R.string.animal_size_created_transition));
-//        transaction.replace(R.id.container,  fragment);
-//        transaction.addToBackStack(getTag());
-//        transaction.commit();
-//        actionMenuId = fragment.customMenu();
-//        fragmentParentAction = fragment;
+        FragmentManager fragmentManager = getFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+
+        ProductPreviewFragment fragment = ProductPreviewFragment.newInstance(product);
+
+        fragment.setSharedElementEnterTransition(new MasterProductFragment.DetailsTransition());
+        fragment.setEnterTransition(new Fade());
+        setExitTransition(new Fade());
+        fragment.setSharedElementReturnTransition(new MasterProductFragment.DetailsTransition());
+
+        fragment.setAllowReturnTransitionOverlap(true);
+
+        transaction.addSharedElement(obj.nameTV, getString(R.string.product_name_transition));
+        transaction.addSharedElement(obj.priceTV, getString(R.string.product_price_transition));
+        transaction.addSharedElement(obj.stockTV, getString(R.string.product_stock_transition));
+        transaction.addSharedElement(obj.supplierTV, getString(R.string.product_supplier_transition));
+        transaction.replace(R.id.container,  fragment);
+        transaction.addToBackStack(getTag());
+        transaction.commit();
+        actionMenuId = fragment.customMenu();
+        fragmentParentAction = fragment;
     }
 
-//    public class DetailsTransition extends TransitionSet {
-//
-//        public DetailsTransition() {
-//            setOrdering(ORDERING_TOGETHER);
-//            addTransition(new ChangeBounds()).
-//                    addTransition(new ChangeTransform()).
-//                    addTransition(new ChangeImageTransform());
-//        }
-//
-//    }
+    public class DetailsTransition extends TransitionSet {
+
+        public DetailsTransition() {
+            setOrdering(ORDERING_TOGETHER);
+            addTransition(new ChangeBounds()).
+                    addTransition(new ChangeTransform()).
+                    addTransition(new ChangeImageTransform());
+        }
+
+    }
 
 
     @Override
