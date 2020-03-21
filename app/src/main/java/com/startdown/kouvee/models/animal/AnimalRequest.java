@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AnimalRequest {
-    private String username;
     private Integer type;
     private Integer size;
-    private String user;
+    private Integer user;
+    private String name;
 }

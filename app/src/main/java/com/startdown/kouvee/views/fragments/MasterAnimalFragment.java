@@ -9,13 +9,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.widget.SearchView;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import com.ethanhua.skeleton.RecyclerViewSkeletonScreen;
 import com.ethanhua.skeleton.Skeleton;
 import com.google.android.material.appbar.AppBarLayout;
@@ -31,10 +24,26 @@ import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.adapter.AnimalAdapter;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.transition.ChangeBounds;
+import androidx.transition.ChangeImageTransform;
+import androidx.transition.ChangeTransform;
+import androidx.transition.Fade;
+import androidx.transition.TransitionSet;
+
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
 
 public class MasterAnimalFragment extends Fragment implements AnimalContract.View,
         SearchView.OnQueryTextListener, ParentActionHandler,
@@ -205,19 +214,19 @@ public class MasterAnimalFragment extends Fragment implements AnimalContract.Vie
 
     @Override
     public void onAdd() {
-//        FragmentManager fragmentManager= getFragmentManager();
-//
-//        setExitTransition(null);
-//        FragmentTransaction fragTransaction = fragmentManager.beginTransaction();
-//        fragTransaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
-//                R.anim.slide_out_right, R.anim.slide_in_right);
-//        AnimalSizeFormFragment f = new AnimalSizeFormFragment();
-//        fragTransaction.add(R.id.container, f);
-//        fragTransaction.addToBackStack(getTag());
-//        fragTransaction.commit();
-//
-//        fragmentParentAction = f;
-//        actionMenuId = 0;
+        FragmentManager fragmentManager= getFragmentManager();
+
+        setExitTransition(null);
+        FragmentTransaction fragTransaction = fragmentManager.beginTransaction();
+        fragTransaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
+                R.anim.slide_out_right, R.anim.slide_in_right);
+        AnimalFormFragment f = new AnimalFormFragment();
+        fragTransaction.add(R.id.container, f);
+        fragTransaction.addToBackStack(getTag());
+        fragTransaction.commit();
+
+        fragmentParentAction = f;
+        actionMenuId = 0;
     }
 
     @Override
@@ -228,40 +237,39 @@ public class MasterAnimalFragment extends Fragment implements AnimalContract.Vie
 
     @Override
     public void onClick(AnimalAdapter.ViewHolder obj, Animal animal, int position) {
-//        FragmentManager fragmentManager = getFragmentManager();
-//        FragmentTransaction transaction = fragmentManager.beginTransaction();
-//
-////        setExitTransition(TransitionInflater.from(getActivity()).inflateTransition(android.R.transition.fade));
-//
-//
-//        AnimalSizePreviewFragment fragment = AnimalSizePreviewFragment.newInstance(animalSize);
-//
-//        fragment.setSharedElementEnterTransition(new MasterAnimalSizeFragment.DetailsTransition());
-//        fragment.setEnterTransition(new Fade());
-//        setExitTransition(new Fade());
-//        fragment.setSharedElementReturnTransition(new MasterAnimalSizeFragment.DetailsTransition());
-//
-//        fragment.setAllowReturnTransitionOverlap(true);
-//
-//        transaction.addSharedElement(obj.nameTV, getString(R.string.animal_size_name_transition));
-//        transaction.addSharedElement(obj.createdTV, getString(R.string.animal_size_created_transition));
-//        transaction.replace(R.id.container,  fragment);
-//        transaction.addToBackStack(getTag());
-//        transaction.commit();
-//        actionMenuId = fragment.customMenu();
-//        fragmentParentAction = fragment;
+        FragmentManager fragmentManager = getFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+
+        AnimalPreviewFragment fragment = AnimalPreviewFragment.newInstance(animal);
+
+        fragment.setSharedElementEnterTransition(new MasterAnimalFragment.DetailsTransition());
+        fragment.setEnterTransition(new Fade());
+        setExitTransition(new Fade());
+        fragment.setSharedElementReturnTransition(new MasterAnimalFragment.DetailsTransition());
+
+        fragment.setAllowReturnTransitionOverlap(true);
+
+        transaction.addSharedElement(obj.nameTV, getString(R.string.animal_name_transition));
+        transaction.addSharedElement(obj.sizeTV, getString(R.string.animal_size_transition));
+        transaction.addSharedElement(obj.typeTV, getString(R.string.animal_type_transition));
+        transaction.addSharedElement(obj.userTV, getString(R.string.user_user_transition));
+        transaction.replace(R.id.container,  fragment);
+        transaction.addToBackStack(getTag());
+        transaction.commit();
+        actionMenuId = fragment.customMenu();
+        fragmentParentAction = fragment;
     }
 
-//    public class DetailsTransition extends TransitionSet {
-//
-//        public DetailsTransition() {
-//            setOrdering(ORDERING_TOGETHER);
-//            addTransition(new ChangeBounds()).
-//                    addTransition(new ChangeTransform()).
-//                    addTransition(new ChangeImageTransform());
-//        }
-//
-//    }
+    public class DetailsTransition extends TransitionSet {
+
+        public DetailsTransition() {
+            setOrdering(ORDERING_TOGETHER);
+            addTransition(new ChangeBounds()).
+                    addTransition(new ChangeTransform()).
+                    addTransition(new ChangeImageTransform());
+        }
+
+    }
 
 
     @Override

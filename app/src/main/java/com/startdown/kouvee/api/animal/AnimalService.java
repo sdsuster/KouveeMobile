@@ -1,8 +1,8 @@
 package com.startdown.kouvee.api.animal;
 
-import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.animal.Animal;
 import com.startdown.kouvee.models.animal.AnimalRequest;
+import com.startdown.kouvee.models.base.BaseResponse;
 
 import java.util.List;
 

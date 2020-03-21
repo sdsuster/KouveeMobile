@@ -16,7 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="Master Data Hewan"
+            app:title="Product"
             app:layout_scrollFlags="scroll|snap"
             app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
 
@@ -38,14 +38,57 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
                 android:alpha=".6"
-                android:text="Nama"/>
+                android:text="Nama Hewan"/>
+            <TextView
+                android:id="@+id/nameTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/animal_name_transition"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Ukuran"/>
             <TextView
                 android:id="@+id/sizeTV"
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/animal_size_name_transition"/>
+                android:transitionName="@string/animal_size_transition"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Jenis"/>
+            <TextView
+                android:id="@+id/typeTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/animal_type_transition"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Supplier"/>
+            <TextView
+                android:id="@+id/userTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/user_user_transition"/>
+
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
@@ -58,8 +101,7 @@
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/animal_size_created_transition"/>
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
