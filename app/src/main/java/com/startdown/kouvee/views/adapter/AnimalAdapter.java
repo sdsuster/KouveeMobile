@@ -45,12 +45,14 @@ public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.ViewHolder
 //        holder.birthDateTV.setText(animal.getBirthDate());
         holder.sizeTV.setText(animal.getSize().getName());
         holder.typeTV.setText(animal.getType().getName());
-//        holder.userTV.setText(animal.getUser().getUsername());
+        if(animal.getUser()!=null){
+            holder.userTV.setText(animal.getUser().getUsername());
+        }
         ViewCompat.setTransitionName(holder.nameTV, String.valueOf(position) + "_text");
         ViewCompat.setTransitionName(holder.sizeTV, String.valueOf(position) + "_size");
         ViewCompat.setTransitionName(holder.typeTV, String.valueOf(position) + "_type");
 //        ViewCompat.setTransitionName(holder.birthDateTV, String.valueOf(position) + "_birthDate");
-//        ViewCompat.setTransitionName(holder.userTV, String.valueOf(position) + "_user");
+        ViewCompat.setTransitionName(holder.userTV, String.valueOf(position) + "_user");
         holder.layout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -77,10 +79,10 @@ public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.ViewHolder
         public TextView sizeTV;
         @BindView(R.id.typeTV)
         public TextView typeTV;
-//        @BindView(R.id.userTV)
-//        public TextView userTV;
-//        public TextView birthDateTV;
+        @BindView(R.id.userTV)
+        public TextView userTV;
 //        @BindView(R.id.birthDateTV)
+//        public TextView birthDateTV;
         @BindView(R.id.layout)
         public MaterialCardView layout;
 

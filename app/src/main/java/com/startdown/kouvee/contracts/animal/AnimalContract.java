@@ -19,7 +19,7 @@ public class AnimalContract {
         void update(Long id, AnimalRequest animal);
         void delete(Long id);
         void search(String keyword);
-//        void loadDataUser();
+        void loadDataUser();
         void loadDataAnimalType();
         void loadDataAnimalSize();
     }
@@ -29,7 +29,7 @@ public class AnimalContract {
         default void onDeleteReady(BaseResponse<Animal> response){};
         default void onReadyAnimalType(BaseResponse<List<AnimalType>>list){};
         default void onReadyAnimalSize(BaseResponse<List<AnimalSize>>list){};
-//        default void onReadyUser(BaseResponse<List<User>>list){};
+        default void onReadyUser(BaseResponse<List<User>>list){};
         void onError(String msg);
     }
 }

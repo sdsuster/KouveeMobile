@@ -75,14 +75,17 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
     @BindView(R.id.nameTL)
     TextInputLayout nameTL;
 
+//    @BindView(R.id.birthDateTL)
+//    TextInputLayout birthDateTL;
+
     @BindView(R.id.filled_exposed_dropdown1)
     AutoCompleteTextView sizeTL;
 
     @BindView(R.id.filled_exposed_dropdown2)
     AutoCompleteTextView typeTL;
 
-//    @BindView(R.id.filled_exposed_dropdown3)
-//    AutoCompleteTextView userTL;
+    @BindView(R.id.filled_exposed_dropdown3)
+    AutoCompleteTextView userTL;
 
     boolean isEdit;
     boolean ready;
@@ -91,7 +94,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
     private Animal object;
     Integer idAnimalSize;
     Integer idAnimalType;
-//    Integer idUser;
+    Integer idUser;
 
     AnimalPresenter presenter ;
 
@@ -178,20 +181,19 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
             }
         });
 
-//        userTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-//            @Override
-//            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-//                User user = (User) adapterView.getItemAtPosition(i);
-//                idUser = user.getId().intValue();
-//                userTL.setText(user.getUsername());
-//            }
-//        });
+        userTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                User user = (User) adapterView.getItemAtPosition(i);
+                idUser = user.getId().intValue();
+                userTL.setText(user.getUsername());
+            }
+        });
 
 
 
         if(object != null){
             nameTL.getEditText().setText(object.getName());
-
         }
     }
 
@@ -200,7 +202,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
         nameTL.setError("");
         sizeTL.setError("");
         typeTL.setError("");
-//        userTL.setError("");
+        userTL.setError("");
     }
 
     @Override
@@ -226,9 +228,9 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
             loadingDialog.show();
             if(isEdit){
                 presenter.update(this.object.getId(),
-                        AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).build());
+                        AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).build());
             }else {
-                presenter.store(AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).build());
+                presenter.store(AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).build());
 
             }
         }
@@ -263,22 +265,22 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
         this.presenter = presenter;
     }
 
-//    @Override
-//    public void onReadyUser(final BaseResponse<List<User>> data) {
-//        new Handler().postDelayed(new Runnable() {
-//            @Override
-//            public void run() {
-//                UserSpinnerAdapter adapter = new UserSpinnerAdapter(getContext(),
-//                        R.layout.dropdown_menu_popup_item3,
-//                        data.getData());
-//                userTL.setAdapter(adapter);
-//                if( object!= null) {
-//                    userTL.setText(object.getUser().getUsername());
-//                    idUser = object.getUser().getId().intValue();
-//                }
-//            }
-//        }, ready?20:300);
-//    }
+    @Override
+    public void onReadyUser(final BaseResponse<List<User>> data) {
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                UserSpinnerAdapter adapter = new UserSpinnerAdapter(getContext(),
+                        R.layout.dropdown_menu_popup_item3,
+                        data.getData());
+                userTL.setAdapter(adapter);
+                if( object!= null) {
+                    userTL.setText(object.getUser().getUsername());
+                    idUser = object.getUser().getId().intValue();
+                }
+            }
+        }, ready?20:300);
+    }
 
     @Override
     public void onReadyAnimalSize(final BaseResponse<List<AnimalSize>> data) {
@@ -324,7 +326,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
     @Override
     public void onResume() {
         super.onResume();
-//        presenter.loadDataUser();
+        presenter.loadDataUser();
         presenter.loadDataAnimalSize();
         presenter.loadDataAnimalType();
     }

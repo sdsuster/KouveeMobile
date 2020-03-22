@@ -1,6 +1,7 @@
 package com.startdown.kouvee.views.fragments;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -20,6 +21,7 @@ import com.startdown.kouvee.contracts.animal.AnimalContract;
 import com.startdown.kouvee.models.animal.Animal;
 import com.startdown.kouvee.models.animal_size.AnimalSize;
 import com.startdown.kouvee.models.base.BaseResponse;
+import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.presenters.AnimalPresenter;
 import com.startdown.kouvee.presenters.AnimalSizePresenter;
 import com.startdown.kouvee.utils.Formatting;
@@ -36,6 +38,7 @@ import butterknife.ButterKnife;
  * create an instance of this fragment.
  */
 public class AnimalPreviewFragment extends Fragment implements ParentActionHandler, AnimalContract.View {
+
 
     private Animal object;
     @BindView(R.id.nameTV)
@@ -83,15 +86,17 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         ButterKnife.bind(this, view);
-
         initView();
     }
 
     private void initView(){
+
         nameTV.setText(object.getName());
         sizeTV.setText(String.valueOf(object.getSize().getName()));
         typeTV.setText(String.valueOf(object.getType().getName()));
-        userTV.setText(String.valueOf(object.getUser().getUsername()));
+        if(object.getUser()!=null){
+            userTV.setText(String.valueOf(object.getUser().getUsername()));
+        }
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
         loadingDialog = ProgressDialogAlert.create(getActivity());

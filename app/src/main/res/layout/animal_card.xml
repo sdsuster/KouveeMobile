@@ -44,13 +44,13 @@
 <!--            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"-->
 <!--            app:layout_constraintTop_toBottomOf="@id/sizeTV"-->
 <!--            app:layout_constraintLeft_toLeftOf="parent"/>-->
-<!--        <TextView-->
-<!--            android:id="@+id/userTV"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"-->
-<!--            app:layout_constraintTop_toBottomOf="@id/sizeTV"-->
-<!--            app:layout_constraintLeft_toLeftOf="parent"/>-->
+        <TextView
+            android:id="@+id/userTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+            app:layout_constraintTop_toBottomOf="@id/sizeTV"
+            app:layout_constraintLeft_toLeftOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
