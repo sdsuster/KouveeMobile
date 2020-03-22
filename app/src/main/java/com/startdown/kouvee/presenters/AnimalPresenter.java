@@ -26,7 +26,7 @@ import retrofit2.Response;
 
 public class AnimalPresenter implements AnimalContract.Presenter {
     AnimalService animalService = AnimalServiceProvider.getService();
-    UserService userService = UserServiceProvider.getService();
+//    UserService userService = UserServiceProvider.getService();
     AnimalSizeService sizeService = AnimalSizeServiceProvider.getService();
     AnimalTypeService typeService = AnimalTypeServiceProvider.getService();
 
@@ -136,24 +136,24 @@ public class AnimalPresenter implements AnimalContract.Presenter {
         });
     }
 
-    @Override
-    public void loadDataUser(){
-        userService.getAll().enqueue(new Callback<BaseResponse<List<User>>>() {
-            @Override
-            public void onResponse(Call<BaseResponse<List<User>>> call, Response<BaseResponse<List<User>>> response) {
-                if (response.isSuccessful()){
-                    view.onReadyUser(response.body());
-                }else {
-                    view.onError("Gagal menarik data");
-                }
-            }
-
-            @Override
-            public void onFailure(Call<BaseResponse<List<User>>> call, Throwable t) {
-                view.onError(t.getLocalizedMessage());
-            }
-        });
-    }
+//    @Override
+//    public void loadDataUser(){
+//        userService.getAll().enqueue(new Callback<BaseResponse<List<User>>>() {
+//            @Override
+//            public void onResponse(Call<BaseResponse<List<User>>> call, Response<BaseResponse<List<User>>> response) {
+//                if (response.isSuccessful()){
+//                    view.onReadyUser(response.body());
+//                }else {
+//                    view.onError("Gagal menarik data");
+//                }
+//            }
+//
+//            @Override
+//            public void onFailure(Call<BaseResponse<List<User>>> call, Throwable t) {
+//                view.onError(t.getLocalizedMessage());
+//            }
+//        });
+//    }
 
     @Override
     public void loadDataAnimalSize(){

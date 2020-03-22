@@ -102,7 +102,6 @@ public class MasterAnimalFragment extends Fragment implements AnimalContract.Vie
         new AnimalPresenter(this);
     }
 
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -252,7 +251,7 @@ public class MasterAnimalFragment extends Fragment implements AnimalContract.Vie
         transaction.addSharedElement(obj.nameTV, getString(R.string.animal_name_transition));
         transaction.addSharedElement(obj.sizeTV, getString(R.string.animal_size_transition));
         transaction.addSharedElement(obj.typeTV, getString(R.string.animal_type_transition));
-        transaction.addSharedElement(obj.userTV, getString(R.string.user_user_transition));
+//        transaction.addSharedElement(obj.userTV, getString(R.string.user_user_transition));
         transaction.replace(R.id.container,  fragment);
         transaction.addToBackStack(getTag());
         transaction.commit();

@@ -16,7 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="Product"
+            app:title="Hewan"
             app:layout_scrollFlags="scroll|snap"
             app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
 
@@ -74,20 +74,34 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
                 android:transitionName="@string/animal_type_transition"/>
-            <TextView
-                android:padding="@dimen/padding"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
-                android:alpha=".6"
-                android:text="Supplier"/>
-            <TextView
-                android:id="@+id/userTV"
-                android:padding="@dimen/padding"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/user_user_transition"/>
+<!--            <TextView-->
+<!--                android:padding="@dimen/padding"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:textAppearance="@style/AppTheme.TextCardComponentTitle"-->
+<!--                android:alpha=".6"-->
+<!--                android:text="Tanggal Lahir"/>-->
+<!--&lt;!&ndash;            <TextView&ndash;&gt;-->
+<!--                android:id="@+id/birthDateTV"-->
+<!--                android:padding="@dimen/padding"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"-->
+<!--                android:transitionName="@string/animal_size_transition"/>-->
+<!--            <TextView-->
+<!--                android:padding="@dimen/padding"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:textAppearance="@style/AppTheme.TextCardComponentTitle"-->
+<!--                android:alpha=".6"-->
+<!--                android:text="Pemilik"/>-->
+<!--            <TextView-->
+<!--                android:id="@+id/userTV"-->
+<!--                android:padding="@dimen/padding"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"-->
+<!--                android:transitionName="@string/user_user_transition"/>-->
 
             <TextView
                 android:padding="@dimen/padding"

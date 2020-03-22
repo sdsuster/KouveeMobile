@@ -1,7 +1,7 @@
 package com.startdown.kouvee.api.user;
 
 import com.startdown.kouvee.api.base.BaseAPI;
-import com.startdown.kouvee.api.user.UserService;
+import com.startdown.kouvee.models.user.User;
 
 public class UserServiceProvider {
     private static UserService instance = BaseAPI.getRetrofit().create(UserService.class);

@@ -16,6 +16,7 @@
     <string name="size">Ukuran</string>
     <string name="type">Jenis</string>
     <string name="user">Pemilik</string>
+    <string name="birthDate">Tanggal Lahir</string>
 
     <string name="save">Simpan</string>
     <!-- TODO: Remove or change this placeholder text -->
