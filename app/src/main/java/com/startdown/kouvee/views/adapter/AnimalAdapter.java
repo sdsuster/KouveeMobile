@@ -46,7 +46,7 @@ public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.ViewHolder
         holder.sizeTV.setText(animal.getSize().getName());
         holder.typeTV.setText(animal.getType().getName());
         if(animal.getUser()!=null){
-            holder.userTV.setText(animal.getUser().getUsername());
+            holder.userTV.setText("Pemilik : " + animal.getUser().getUsername());
         }
         ViewCompat.setTransitionName(holder.nameTV, String.valueOf(position) + "_text");
         ViewCompat.setTransitionName(holder.sizeTV, String.valueOf(position) + "_size");

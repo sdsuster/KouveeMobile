@@ -22,8 +22,11 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.api.animal_type.AnimalTypeService;
@@ -51,11 +54,15 @@ import com.startdown.kouvee.views.adapter.AnimalSizeSpinnerAdapter;
 import com.startdown.kouvee.views.adapter.AnimalTypeSpinnerAdapter;
 import com.startdown.kouvee.views.adapter.UserSpinnerAdapter;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
+import lombok.val;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -75,8 +82,8 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
     @BindView(R.id.nameTL)
     TextInputLayout nameTL;
 
-//    @BindView(R.id.birthDateTL)
-//    TextInputLayout birthDateTL;
+    @BindView(R.id.birthDateTL)
+    TextInputEditText birthDateTL;
 
     @BindView(R.id.filled_exposed_dropdown1)
     AutoCompleteTextView sizeTL;
@@ -95,6 +102,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
     Integer idAnimalSize;
     Integer idAnimalType;
     Integer idUser;
+    Date dateBirth;
 
     AnimalPresenter presenter ;
 
@@ -155,6 +163,25 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
                 getFragmentManager().popBackStack();
             }
         });
+
+        birthDateTL.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("BirthDate", "IN HERE");
+                val builder = MaterialDatePicker.Builder.datePicker();
+                val picker = builder.build();
+                picker.show(getFragmentManager(), picker.toString());
+
+                picker.addOnPositiveButtonClickListener(new MaterialPickerOnPositiveButtonClickListener<Long>() {
+                    @Override public void onPositiveButtonClick(Long selection) {
+                        birthDateTL.setText(picker.getHeaderText());
+                        dateBirth = new Date(selection * 1000);
+                        Log.d("mima",dateBirth.toString());
+                    }
+                });
+            }
+        });
+
 
         saveBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -221,16 +248,25 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
 
     @Override
     public void submit() {
+        String date = "";
         String name = nameTL.getEditText().getText().toString();
+        String birthDate = birthDateTL.getText().toString();
+        try {
+            Date birtdate =new SimpleDateFormat("dd MMM yyyy").parse(birthDate);
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+            date = formatter.format(birtdate);
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
 
         if(validation()){
             hideKeyboard();
             loadingDialog.show();
             if(isEdit){
                 presenter.update(this.object.getId(),
-                        AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).build());
+                        AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).birthDate(date).build());
             }else {
-                presenter.store(AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).build());
+                presenter.store(AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).birthDate(date).build());
 
             }
         }
