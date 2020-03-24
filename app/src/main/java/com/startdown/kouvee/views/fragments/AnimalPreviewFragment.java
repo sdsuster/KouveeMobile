@@ -49,6 +49,8 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
     TextView sizeTV;
     @BindView(R.id.userTV)
     TextView userTV;
+    @BindView(R.id.birthDateTV)
+    TextView birthDateTV;
     @BindView(R.id.createdByTV)
     TextView createdByTV;
     @BindView(R.id.updatedByTV)
@@ -94,6 +96,11 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
         nameTV.setText(object.getName());
         sizeTV.setText(String.valueOf(object.getSize().getName()));
         typeTV.setText(String.valueOf(object.getType().getName()));
+        if(object.getBirthDate()!=null){
+            birthDateTV.setText(Formatting.formatDate(object.getBirthDate()));
+        } else {
+            birthDateTV.setText("-");
+        }
         if(object.getUser()!=null){
             userTV.setText(String.valueOf(object.getUser().getUsername()));
         }
