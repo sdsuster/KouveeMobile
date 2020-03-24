@@ -10,6 +10,7 @@
     <string name="username">Username</string>
     <string name="password">Password</string>
 
+    <string name="email">email</string>
     <string name="name">Nama</string>
     <string name="address">Alamat</string>
     <string name="telephone">No.Tlp</string>
@@ -30,6 +31,10 @@
     <string name="service_created_transition">service_created_transition</string>
     <string name="service_updated_transition">service_updated_transition</string>
 
+    <string name="member_name_transition">member_name_transition</string>
+    <string name="member_address_transition">member_address_transition</string>
+    <string name="member_telephone_transition">member_telephone_transition</string>
+    <string name="member_updated_transition">member_updated_transition</string>
 
     <string name="animal_type_name_transition">animal_type_name_transition</string>
     <string name="animal_type_created_transition">animal_type_created_transition</string>
