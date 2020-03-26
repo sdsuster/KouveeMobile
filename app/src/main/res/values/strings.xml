@@ -10,9 +10,14 @@
     <string name="username">Username</string>
     <string name="password">Password</string>
 
+    <string name="email">email</string>
     <string name="name">Nama</string>
     <string name="address">Alamat</string>
     <string name="telephone">No.Tlp</string>
+    <string name="price">Harga</string>
+    <string name="minimum">Minimal Stok</string>
+    <string name="unit">Unit</string>
+    <string name="supplier">Supplier</string>
     <string name="size">Ukuran</string>
     <string name="type">Jenis</string>
     <string name="user">Pemilik</string>
@@ -26,6 +31,15 @@
     <string name="animal_size_created_transition">animal_size_created_transition</string>
     <string name="animal_size_updated_transition">animal_size_updated_transition</string>
 
+    <string name="service_name_transition">service_name_transition</string>
+    <string name="service_created_transition">service_created_transition</string>
+    <string name="service_updated_transition">service_updated_transition</string>
+
+    <string name="member_name_transition">member_name_transition</string>
+    <string name="member_address_transition">member_address_transition</string>
+    <string name="member_telephone_transition">member_telephone_transition</string>
+    <string name="member_updated_transition">member_updated_transition</string>
+
     <string name="animal_type_name_transition">animal_type_name_transition</string>
     <string name="animal_type_created_transition">animal_type_created_transition</string>
     <string name="animal_type_updated_transition">animal_type_updated_transition</string>
@@ -36,6 +50,14 @@
     <string name="supplier_created_transition">supplier_created_transition</string>
     <string name="supplier_updated_transition">supplier_updated_transition</string>
 
+    <string name="product_name_transition">product_name_transition</string>
+    <string name="product_price_transition">product_price_transition</string>
+    <string name="product_total_sold_transition">product_total_sold_transition</string>
+    <string name="product_stock_transition">product_stock_transition</string>
+    <string name="product_unit_transition">product_unit_transition</string>
+    <string name="product_minimum_transition">product_minimum_transition</string>
+    <string name="product_supplier_transition">product_supplier_transition</string>
+    <string name="product_photo_transition">product_photo_transition</string>
     <string name="animal_name_transition">animal_name_transition</string>
     <string name="animal_size_transition">animal_size_transition</string>
     <string name="animal_type_transition">animal_type_transition</string>

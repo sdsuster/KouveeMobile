@@ -1,5 +1,6 @@
 package com.startdown.kouvee.views.adapter;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,8 +52,14 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.stockTV.setText("Stock : " + String.valueOf(product.getStock()));
         holder.supplierTV.setText(product.getSupplier().getName());
         ViewCompat.setTransitionName(holder.nameTV, String.valueOf(position) + "_text");
-        ViewCompat.setTransitionName(holder.priceTV, String.valueOf(position) + "_updated");
-        Picasso.get().load(Formatting.getServerImgUrl(product.getPhotoUrl())).into(holder.photoProduct);
+        ViewCompat.setTransitionName(holder.priceTV, String.valueOf(position) + "_price");
+        ViewCompat.setTransitionName(holder.stockTV, String.valueOf(position) + "_stock");
+        ViewCompat.setTransitionName(holder.supplierTV, String.valueOf(position) + "_supplier");
+        if (!product.getPhotoUrl().equalsIgnoreCase("")) {
+            Picasso.get().load(Formatting.getServerImgUrl(product.getPhotoUrl())).into(holder.photoProduct);
+        } else {
+            Picasso.get().load(R.drawable.ic_person_outline_black_24dp).into(holder.photoProduct);
+        }
         holder.layout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
