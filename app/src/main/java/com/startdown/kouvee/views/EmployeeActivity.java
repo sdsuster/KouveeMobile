@@ -22,6 +22,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
+import com.startdown.kouvee.views.fragments.MasterAnimalFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
@@ -63,6 +64,10 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.supplier:{
                             fragment = new MasterSupplierFragment();
+                            break;
+                        }
+                        case R.id.animal:{
+                            fragment = new MasterAnimalFragment();
                             break;
                         }
                     }

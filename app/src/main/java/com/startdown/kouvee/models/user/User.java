@@ -1,5 +1,7 @@
 package com.startdown.kouvee.models.user;
 
+import android.content.Context;
+
 import com.startdown.kouvee.models.animalia.Animalia;
 import com.startdown.kouvee.models.role.Role;
 
@@ -32,5 +34,6 @@ public class User extends Animalia {
     private boolean verified;
 
     private Date deletedAt;
+
 
 }

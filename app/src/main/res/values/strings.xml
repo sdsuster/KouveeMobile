@@ -13,6 +13,10 @@
     <string name="name">Nama</string>
     <string name="address">Alamat</string>
     <string name="telephone">No.Tlp</string>
+    <string name="size">Ukuran</string>
+    <string name="type">Jenis</string>
+    <string name="user">Pemilik</string>
+    <string name="birthDate">Tanggal Lahir</string>
 
     <string name="save">Simpan</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -31,4 +35,9 @@
     <string name="supplier_telephone_transition">supplier_telephone_transition</string>
     <string name="supplier_created_transition">supplier_created_transition</string>
     <string name="supplier_updated_transition">supplier_updated_transition</string>
+
+    <string name="animal_name_transition">animal_name_transition</string>
+    <string name="animal_size_transition">animal_size_transition</string>
+    <string name="animal_type_transition">animal_type_transition</string>
+    <string name="user_user_transition">user_user_transition</string>
 </resources>
