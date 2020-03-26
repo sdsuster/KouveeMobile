@@ -18,6 +18,10 @@
     <string name="minimum">Minimal Stok</string>
     <string name="unit">Unit</string>
     <string name="supplier">Supplier</string>
+    <string name="size">Ukuran</string>
+    <string name="type">Jenis</string>
+    <string name="user">Pemilik</string>
+    <string name="birthDate">Tanggal Lahir</string>
 
     <string name="save">Simpan</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -54,4 +58,8 @@
     <string name="product_minimum_transition">product_minimum_transition</string>
     <string name="product_supplier_transition">product_supplier_transition</string>
     <string name="product_photo_transition">product_photo_transition</string>
+    <string name="animal_name_transition">animal_name_transition</string>
+    <string name="animal_size_transition">animal_size_transition</string>
+    <string name="animal_type_transition">animal_type_transition</string>
+    <string name="user_user_transition">user_user_transition</string>
 </resources>

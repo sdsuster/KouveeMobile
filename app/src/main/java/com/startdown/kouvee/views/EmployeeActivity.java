@@ -22,6 +22,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.utils.ParentActionHandler;
+import com.startdown.kouvee.views.fragments.MasterAnimalFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterMemberFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
@@ -73,6 +74,8 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.member:{
                             fragment = new MasterMemberFragment();
+                        case R.id.animal:{
+                            fragment = new MasterAnimalFragment();
                             break;
                         }
                     }
@@ -114,19 +117,11 @@ public class EmployeeActivity extends AppCompatActivity {
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
         fragment =  new MasterAnimalSizeFragment();
-        fragment =  new MasterAnimalTypeFragment();
-        fragment =  new MasterSupplierFragment();
-        fragment = new MasterServiceFragment();
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.container, fragment, "parent")
                 .commit();
         fragmentActionHandler = (ParentActionHandler) fragment;
 
-        fragment = new MasterProductFragment();
-        getSupportFragmentManager().beginTransaction()
-                .add(R.id.container, fragment, "parent")
-                .commit();
-        fragmentActionHandler = (ParentActionHandler) fragment;
 
         getSupportFragmentManager().addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
             @Override

@@ -9,6 +9,6 @@ import java.sql.Date;
 @Data
 public abstract class Animalia extends BaseEntity {
     private String name;
-    private Date birthDate;
+//    private Date birthDate;
 
 }
