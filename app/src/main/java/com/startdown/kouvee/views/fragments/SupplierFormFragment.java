@@ -162,8 +162,8 @@ public class SupplierFormFragment extends Fragment implements FormValidation, Su
         if(InputValidatorHelper.isNullOrEmpty(address)){
             addressTL.setError("Tidak boleh kosong");
             valid = false;
-        }else if(address.length() > 20){
-            addressTL.setError("Panjang Alamat tidak boleh melebihi 20");
+        }else if(address.length() > 150){
+            addressTL.setError("Panjang Alamat tidak boleh melebihi 150");
             valid = false;
         }
         if(InputValidatorHelper.isNullOrEmpty(telephone)){
