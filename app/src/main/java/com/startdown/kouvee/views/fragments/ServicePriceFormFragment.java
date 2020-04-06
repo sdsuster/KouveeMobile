@@ -3,8 +3,10 @@ package com.startdown.kouvee.views.fragments;
 import androidx.fragment.app.Fragment;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -147,8 +149,6 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
             }
         });
 
-
-
         saveBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -156,21 +156,27 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
             }
         });
 
+        sizeTL.setText("Pilih jenis hewan terlebih dahulu!");
         sizeTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 AnimalSize size = (AnimalSize) adapterView.getItemAtPosition(i);
                 idAnimalSize = size.getId().intValue();
                 sizeTL.setText(size.getName());
+                priceTL.getEditText().setEnabled(true);
+                priceTL.getEditText().setText("");
+                priceTL.getEditText().setTextColor(Color.WHITE);
             }
         });
 
+        typeTL.setText("Pilih jenis service terlebih dahulu!");
         typeTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 AnimalType type = (AnimalType) adapterView.getItemAtPosition(i);
                 idAnimalType = type.getId().intValue();
                 typeTL.setText(type.getName());
+                presenter.loadDataAnimalSize(Long.valueOf(idService),Long.valueOf(idAnimalType));
             }
         });
 
@@ -180,11 +186,11 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
                 Service service = (Service) adapterView.getItemAtPosition(i);
                 idService = service.getId().intValue();
                 nameTL.setText(service.getName());
+                presenter.loadDataAnimalType(service.getId());
             }
         });
 
-
-
+        priceTL.getEditText().setText("Pilih ukuran hewan terlebih dahulu!");
         if(object != null){
             priceTL.getEditText().setText(String.valueOf(object.getPrice()));
         }
@@ -215,16 +221,17 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
     @Override
     public void submit() {
 
-        Double price = Double.parseDouble(priceTL.getEditText().getText().toString());
+        String price = priceTL.getEditText().getText().toString();
 
         if(validation()){
             hideKeyboard();
             loadingDialog.show();
             if(isEdit){
                 presenter.update(this.object.getId(),
-                        ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).name(idService).build());
+                        ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).service(idService).build());
             }else {
-                presenter.store(ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).name(idService).build());
+                Log.d("masuk: ","store");
+                presenter.store(ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).service(idService).build());
 
             }
         }
@@ -268,6 +275,8 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
                 AnimalSizeSpinnerAdapter adapter = new AnimalSizeSpinnerAdapter(getContext(),
                         R.layout.dropdown_menu_popup_item1,
                         data.getData());
+                sizeTL.setEnabled(true);
+                sizeTL.setText("");
                 sizeTL.setAdapter(adapter);
                 if( object!= null) {
                     sizeTL.setText(object.getSize().getName());
@@ -284,7 +293,7 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
                 ServicePriceSpinnerAdapter adapter = new ServicePriceSpinnerAdapter(getContext(),
                         R.layout.dropdown_menu_popup_item3,
                         data.getData());
-                sizeTL.setAdapter(adapter);
+                nameTL.setAdapter(adapter);
                 if( object!= null) {
                     nameTL.setText(object.getService().getName());
                     idService = object.getService().getId().intValue();
@@ -301,6 +310,8 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
                 AnimalTypeSpinnerAdapter adapter = new AnimalTypeSpinnerAdapter(getContext(),
                         R.layout.dropdown_menu_popup_item2,
                         data.getData());
+                typeTL.setEnabled(true);
+                typeTL.setText("");
                 typeTL.setAdapter(adapter);
                 if( object!= null) {
                     typeTL.setText(object.getType().getName());
@@ -321,7 +332,5 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
     public void onResume() {
         super.onResume();
         presenter.loadDataService();
-        presenter.loadDataAnimalSize();
-        presenter.loadDataAnimalType();
     }
 }

@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 public class ServicePriceRequest {
     private Integer type;
     private Integer size;
-    private Integer name;
-    private Double price;
+    private Integer service;
+    private String price;
 }

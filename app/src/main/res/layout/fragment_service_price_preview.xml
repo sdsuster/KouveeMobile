@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".views.fragments.ServicePrizeFormFragment">
+    tools:context=".views.fragments.ServicePriceFormFragment">
 
 
     <com.google.android.material.appbar.AppBarLayout
@@ -45,7 +45,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/animal_name_transition"/>
+                android:transitionName="@string/service_price_name_transition"/>
+
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Harga"/>
+            <TextView
+                android:id="@+id/priceTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/service_price_price_transition"/>
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
@@ -74,34 +89,8 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
                 android:transitionName="@string/animal_type_transition"/>
-            <!--            <TextView-->
-            <!--                android:padding="@dimen/padding"-->
-            <!--                android:layout_width="wrap_content"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:textAppearance="@style/AppTheme.TextCardComponentTitle"-->
-            <!--                android:alpha=".6"-->
-            <!--                android:text="Tanggal Lahir"/>-->
-            <!--&lt;!&ndash;            <TextView&ndash;&gt;-->
-            <!--                android:id="@+id/birthDateTV"-->
-            <!--                android:padding="@dimen/padding"-->
-            <!--                android:layout_width="wrap_content"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"-->
-            <!--                android:transitionName="@string/animal_size_transition"/>-->
-            <TextView
-                android:padding="@dimen/padding"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
-                android:alpha=".6"
-                android:text="Harga"/>
-            <TextView
-                android:id="@+id/priceTV"
-                android:padding="@dimen/padding"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/user_user_transition"/>
+
+
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
@@ -114,7 +103,7 @@
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
@@ -127,7 +116,7 @@
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

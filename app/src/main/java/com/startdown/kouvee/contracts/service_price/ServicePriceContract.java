@@ -19,8 +19,8 @@ public class ServicePriceContract {
         void delete(Long id);
         void search(String keyword);
         void loadDataService();
-        void loadDataAnimalType();
-        void loadDataAnimalSize();
+        void loadDataAnimalType(Long idService);
+        void loadDataAnimalSize(Long idService, Long idAnimalType);
     }
     public  interface View extends BaseView<ServicePricePresenter>{
         default void onReady(BaseResponse<List<ServicePrice>> list){};

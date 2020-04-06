@@ -1,5 +1,7 @@
 package com.startdown.kouvee.presenters;
 
+import android.util.Log;
+
 import com.startdown.kouvee.api.animal_size.AnimalSizeService;
 import com.startdown.kouvee.api.animal_size.AnimalSizeServiceProvider;
 import com.startdown.kouvee.api.animal_type.AnimalTypeService;
@@ -22,6 +24,9 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
+
 public class ServicePricePresenter implements ServicePriceContract.Presenter {
     ServicePriceService servicePriceService = ServicePriceServiceProvider.getService();
     ServiceService serviceService = ServiceServiceProvider.getService();
@@ -55,8 +60,8 @@ public class ServicePricePresenter implements ServicePriceContract.Presenter {
     }
 
     @Override
-    public void store(ServicePriceRequest ServicePrize) {
-        servicePriceService.store(ServicePrize).enqueue(new Callback<BaseResponse<ServicePrice>>() {
+    public void store(ServicePriceRequest ServicePrice) {
+        servicePriceService.store(ServicePrice).enqueue(new Callback<BaseResponse<ServicePrice>>() {
             @Override
             public void onResponse(Call<BaseResponse<ServicePrice>> call, Response<BaseResponse<ServicePrice>> response) {
                 if(response.isSuccessful()){
@@ -154,7 +159,7 @@ public class ServicePricePresenter implements ServicePriceContract.Presenter {
     }
 
     @Override
-    public void loadDataAnimalSize(){
+    public void loadDataAnimalSize(Long idService, Long idAnimalType){
         sizeService.getAll().enqueue(new Callback<BaseResponse<List<AnimalSize>>>() {
             @Override
             public void onResponse(Call<BaseResponse<List<AnimalSize>>> call, Response<BaseResponse<List<AnimalSize>>> response) {
@@ -173,8 +178,8 @@ public class ServicePricePresenter implements ServicePriceContract.Presenter {
     }
 
     @Override
-    public void loadDataAnimalType(){
-        typeService.getAll().enqueue(new Callback<BaseResponse<List<AnimalType>>>() {
+    public void loadDataAnimalType(Long idService){
+        typeService.getAvailableAnimalType(idService).enqueue(new Callback<BaseResponse<List<AnimalType>>>() {
             @Override
             public void onResponse(Call<BaseResponse<List<AnimalType>>> call, Response<BaseResponse<List<AnimalType>>> response) {
                 if (response.isSuccessful()){

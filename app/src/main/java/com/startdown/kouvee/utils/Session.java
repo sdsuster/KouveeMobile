@@ -96,5 +96,6 @@ public class Session {
     public static User getUser() {
         return user;
     }
+    public static void logout(){ clearToken(); }
 
 }
