@@ -55,10 +55,10 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         ViewCompat.setTransitionName(holder.priceTV, String.valueOf(position) + "_price");
         ViewCompat.setTransitionName(holder.stockTV, String.valueOf(position) + "_stock");
         ViewCompat.setTransitionName(holder.supplierTV, String.valueOf(position) + "_supplier");
-        if (!product.getPhotoUrl().equalsIgnoreCase("")) {
+        if (product.getPhotoUrl() != null && !product.getPhotoUrl().equalsIgnoreCase("")) {
             Picasso.get().load(Formatting.getServerImgUrl(product.getPhotoUrl())).into(holder.photoProduct);
         } else {
-            Picasso.get().load(R.drawable.ic_person_outline_black_24dp).into(holder.photoProduct);
+//            Picasso.get().load(R.drawable.ic_person_outline_black_24dp).into(holder.photoProduct);
         }
         holder.layout.setOnClickListener(new View.OnClickListener() {
             @Override

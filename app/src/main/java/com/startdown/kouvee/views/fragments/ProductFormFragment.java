@@ -2,6 +2,8 @@ package com.startdown.kouvee.views.fragments;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -12,6 +14,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -25,6 +28,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
+import com.squareup.picasso.Picasso;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.api.animal_type.AnimalTypeService;
 import com.startdown.kouvee.contracts.animal_size.AnimalSizeContract;
@@ -43,16 +47,21 @@ import com.startdown.kouvee.presenters.AnimalSizePresenter;
 import com.startdown.kouvee.presenters.AnimalTypePresenter;
 import com.startdown.kouvee.presenters.ProductPresenter;
 import com.startdown.kouvee.utils.FormValidation;
+import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.InputValidatorHelper;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.utils.ProgressDialogAlert;
+import com.startdown.kouvee.views.PhotoUtilityActivity;
 import com.startdown.kouvee.views.adapter.SupplierSpinnerAdapter;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
+
+import static android.app.Activity.RESULT_OK;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -65,6 +74,9 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
 
     @BindView(R.id.toolbar)
     MaterialToolbar materialToolbar;
+
+    @BindView(R.id.browsePhoto)
+    MaterialButton browsePhotoButton;
 
     @BindView(R.id.saveBTN)
     MaterialButton saveBTN;
@@ -83,6 +95,9 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
 
     @BindView(R.id.filled_exposed_dropdown)
     AutoCompleteTextView supplierTL;
+
+    @BindView(R.id.photo)
+    ImageView photoProduct;
 
     boolean isEdit;
     boolean ready;
@@ -167,6 +182,15 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
             }
         });
 
+        browsePhotoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivityForResult(new Intent(getActivity(), PhotoUtilityActivity.class), UPLOADIMAGE_CODE);
+            }
+        });
+        Picasso.get().load(R.drawable.ic_image_black_24dp).into(photoProduct);
+
+
 
 
         if(object != null){
@@ -174,6 +198,11 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
             priceTL.getEditText().setText(String.valueOf(object.getPrice()));
             minimumTL.getEditText().setText(String.valueOf(object.getMinimum()));
             unitTL.getEditText().setText(object.getUnit());
+            if (object.getPhotoUrl() != null && !object.getPhotoUrl().equalsIgnoreCase("")) {
+                Picasso.get().load(Formatting.getServerImgUrl(object.getPhotoUrl())).into(photoProduct);
+            } else {
+//                Picasso.get().load(R.drawable.ic_image_black_24dp).into(photoProduct);
+            }
         }
     }
 
@@ -230,9 +259,9 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
             loadingDialog.show();
             if(isEdit){
                 presenter.update(this.object.getId(),
-                        ProductRequest.builder().name(name).price(price).minimum(minimum).unit(unit).supplier(idSupplier).build());
+                        ProductRequest.builder().name(name).price(price).minimum(minimum).unit(unit).supplier(idSupplier).build(), selectedImage);
             }else {
-                presenter.store(ProductRequest.builder().name(name).price(price).minimum(minimum).unit(unit).supplier(idSupplier).build());
+                presenter.store(ProductRequest.builder().name(name).price(price).minimum(minimum).unit(unit).supplier(idSupplier).build(), selectedImage);
 
             }
         }
@@ -295,6 +324,27 @@ public class ProductFormFragment  extends Fragment implements  FormValidation, P
     public void onResume() {
         super.onResume();
         presenter.loadDataSupplier();
+    }
+    private final int UPLOADIMAGE_CODE = 1;
+    Uri selectedImage = null;
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+
+        switch (requestCode){
+            case UPLOADIMAGE_CODE:{
+                if(resultCode == RESULT_OK){
+                    String path = data.getStringExtra(PhotoUtilityActivity.RESPONSE_STR);
+                    if (path != null || !path.isEmpty()){
+                        selectedImage = Uri.fromFile( new File(path));
+                        Picasso.get().load(selectedImage).resize(500, 500).
+                                centerCrop().into(photoProduct);
+                    }
+
+                }
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 }
 

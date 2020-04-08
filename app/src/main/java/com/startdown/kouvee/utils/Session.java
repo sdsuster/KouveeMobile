@@ -88,6 +88,7 @@ public class Session {
     }
 
     private static void setToken(String token){
+        Session.token = token;
         prefs.edit().putString("token", token).apply();
     }
     private static void clearToken(){
