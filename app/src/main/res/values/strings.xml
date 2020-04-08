@@ -58,8 +58,16 @@
     <string name="product_minimum_transition">product_minimum_transition</string>
     <string name="product_supplier_transition">product_supplier_transition</string>
     <string name="product_photo_transition">product_photo_transition</string>
+
     <string name="animal_name_transition">animal_name_transition</string>
     <string name="animal_size_transition">animal_size_transition</string>
     <string name="animal_type_transition">animal_type_transition</string>
+
     <string name="user_user_transition">user_user_transition</string>
+
+    <string name="service_price_name_transition">service_price_name_transition</string>
+    <string name="service_price_size_transition">service_price_size_transition</string>
+    <string name="service_price_type_transition">service_price_type_transition</string>
+    <string name="service_price_price_transition">service_price_price_transition</string>
+
 </resources>

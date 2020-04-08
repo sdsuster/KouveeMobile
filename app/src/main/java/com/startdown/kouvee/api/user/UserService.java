@@ -1,11 +1,13 @@
 package com.startdown.kouvee.api.user;
 
 import com.startdown.kouvee.models.base.BaseResponse;
+import com.startdown.kouvee.models.user.ChangePasswordRequest;
 import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.models.user.UserRequest;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -33,4 +35,7 @@ public interface UserService {
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<User>>> search(@Path("keyword") String keyword);
+
+    @PUT(path+"/password")
+    Call<ResponseBody> changePassword(@Body ChangePasswordRequest request);
 }

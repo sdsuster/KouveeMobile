@@ -20,6 +20,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import static androidx.constraintlayout.widget.Constraints.TAG;
+
 public class ProductPresenter implements ProductContract.Presenter {
     ProductService productService = ProductServiceProvider.getService();
     SupplierService supplierService = SupplierServiceProvider.getService();
@@ -112,11 +114,12 @@ public class ProductPresenter implements ProductContract.Presenter {
 
     @Override
     public void search(String keyword) {
-
+        Log.d(TAG, "search: " + keyword);
         productService.search(keyword).enqueue(new Callback<BaseResponse<List<Product>>>() {
             @Override
             public void onResponse(Call<BaseResponse<List<Product>>> call, Response<BaseResponse<List<Product>>> response) {
                 if (response.isSuccessful()){
+                    Log.d(TAG, "onResponse() returned: " + response.body().getData());
                     view.onReady(response.body());
                 }else {
                     view.onError("Gagal menarik data.");

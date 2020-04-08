@@ -7,7 +7,9 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.AttributeSet;
@@ -21,7 +23,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 import com.startdown.kouvee.R;
+import com.startdown.kouvee.utils.MessageBoxDialog;
 import com.startdown.kouvee.utils.ParentActionHandler;
+import com.startdown.kouvee.utils.Session;
 import com.startdown.kouvee.views.fragments.MasterAnimalFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterMemberFragment;
@@ -29,6 +33,8 @@ import com.startdown.kouvee.views.fragments.MasterProductFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
 import com.startdown.kouvee.views.fragments.MasterServiceFragment;
 import com.startdown.kouvee.views.fragments.MasterSupplierFragment;
+import com.startdown.kouvee.views.fragments.MasterServicePriceFragment;
+import com.startdown.kouvee.views.fragments.ChangePasswordFragment;
 
 
 import butterknife.BindView;
@@ -45,6 +51,8 @@ public class EmployeeActivity extends AppCompatActivity {
     ParentActionHandler fragmentActionHandler;
 
     Fragment fragment;
+
+    AlertDialog loadingDialog;
 
     EmployeeBottomSheetNavigation employeeBottomSheetNavigation = new EmployeeBottomSheetNavigation(
             new NavigationView.OnNavigationItemSelectedListener() {
@@ -72,12 +80,24 @@ public class EmployeeActivity extends AppCompatActivity {
                             fragment = new MasterServiceFragment();
                             break;
                         }
-                        case R.id.member:{
+                        case R.id.servicePrice:{
+                            fragment = new MasterServicePriceFragment();
+                            break;
+                        }
+                        case R.id.member: {
                             fragment = new MasterMemberFragment();
                             break;
                         }
                         case R.id.animal:{
                             fragment = new MasterAnimalFragment();
+                            break;
+                        }
+                        case R.id.logout:{
+                            logout();
+                            break;
+                        }
+                        case R.id.changePassword:{
+                            fragment = new ChangePasswordFragment();
                             break;
                         }
                     }
@@ -112,6 +132,12 @@ public class EmployeeActivity extends AppCompatActivity {
     public View onCreateView(@NonNull String name, @NonNull Context context, @NonNull AttributeSet attrs) {
         return super.onCreateView(name, context, attrs);
     }
+
+    private void logout(){
+        Session.logout();
+        startActivity(new Intent(getApplicationContext(), MainActivity.class));
+    }
+
 
     private void initView(){
 
