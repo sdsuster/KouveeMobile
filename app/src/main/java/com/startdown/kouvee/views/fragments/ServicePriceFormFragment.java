@@ -169,7 +169,7 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
             }
         });
 
-        typeTL.setText("Pilih jenis service terlebih dahulu!");
+        typeTL.setText("Pilih jenis layanan terlebih dahulu!");
         typeTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {

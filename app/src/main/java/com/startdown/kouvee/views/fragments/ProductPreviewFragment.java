@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -15,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
+import com.squareup.picasso.Picasso;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.product.ProductContract;
 import com.startdown.kouvee.models.animal_size.AnimalSize;
@@ -56,6 +58,8 @@ public class ProductPreviewFragment extends Fragment implements ParentActionHand
     TextView createdByTV;
     @BindView(R.id.updatedByTV)
     TextView updatedByTV;
+    @BindView(R.id.photoProduct)
+    ImageView photoProduct;
 
 
     public static final String ARG_PARAM1 = "object";
@@ -94,6 +98,9 @@ public class ProductPreviewFragment extends Fragment implements ParentActionHand
     }
 
     private void initView(){
+        if (object.getPhotoUrl() != null && !object.getPhotoUrl().equalsIgnoreCase("")) {
+            Picasso.get().load(Formatting.getServerImgUrl(object.getPhotoUrl())).into(photoProduct);
+        }
         nameTV.setText(object.getName());
         priceTV.setText("Rp " + String.valueOf(object.getPrice()));
         stockTV.setText(String.valueOf(object.getStock()));
