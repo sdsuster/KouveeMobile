@@ -74,6 +74,8 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.member:{
                             fragment = new MasterMemberFragment();
+                            break;
+                        }
                         case R.id.animal:{
                             fragment = new MasterAnimalFragment();
                             break;

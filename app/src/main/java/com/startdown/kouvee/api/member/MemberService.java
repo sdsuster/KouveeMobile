@@ -17,7 +17,7 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 public interface MemberService {
-    String path = "api/user";
+    String path = "api/user/page/member";
 
     @GET(path+"/{id}")
     Call<BaseResponse<User>> getById(@Path("id") Long id);
