@@ -160,7 +160,7 @@ public class ServicePricePresenter implements ServicePriceContract.Presenter {
 
     @Override
     public void loadDataAnimalSize(Long idService, Long idAnimalType){
-        sizeService.getAll().enqueue(new Callback<BaseResponse<List<AnimalSize>>>() {
+        sizeService.getAvailableAnimalSize(idService,idAnimalType).enqueue(new Callback<BaseResponse<List<AnimalSize>>>() {
             @Override
             public void onResponse(Call<BaseResponse<List<AnimalSize>>> call, Response<BaseResponse<List<AnimalSize>>> response) {
                 if (response.isSuccessful()){
