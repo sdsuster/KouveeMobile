@@ -35,6 +35,6 @@ public interface AnimalSizeService {
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<AnimalSize>>> search(@Path("keyword") String keyword);
 
-    @GET(pathForServicePrice+"/{idService}/{idAnimaltype}")
-    Call<BaseResponse<List<AnimalSize>>> getAvailableAnymalSize(@Path("idService") Long idService, @Path("idAnimalType") Long idAnimalType);
+    @GET(pathForServicePrice+"/{idService}/{idAnimalType}")
+    Call<BaseResponse<List<AnimalSize>>> getAvailableAnimalSize(@Path("idService") Long idService, @Path("idAnimalType") Long idAnimalType);
 }
