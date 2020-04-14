@@ -17,8 +17,4 @@ public class UserRequest {
 
     private String email;
 
-    private String telephone;
-
-    private String address;
-
 }

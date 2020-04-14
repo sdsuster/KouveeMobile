@@ -53,7 +53,14 @@
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/smallMargin"
                         android:background="@color/colorPrimaryDark" />
-
+                    <TextView
+                        android:id="@+id/message"
+                        android:visibility="gone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/mediumMargin"
+                        android:gravity="center_horizontal"
+                        android:textColor="@color/colorPrimary"/>
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/user_name"
                         android:layout_width="match_parent"
@@ -114,6 +121,7 @@
                             android:backgroundTint="#C4C4C4"/>
                     </LinearLayout>
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_register"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/register"
