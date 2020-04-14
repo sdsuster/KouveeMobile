@@ -17,12 +17,13 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 public interface MemberService {
-    String path = "api/user/page/member";
+
+    String path = "api/user";
 
     @GET(path+"/{id}")
     Call<BaseResponse<User>> getById(@Path("id") Long id);
 
-    @GET(path)
+    @GET(path+"/page/member")
     Call<BaseResponse<List<User>>> getAll();
 
     @POST(path)

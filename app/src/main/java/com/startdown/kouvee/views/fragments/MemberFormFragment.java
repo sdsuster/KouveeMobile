@@ -181,9 +181,6 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
             if(isEdit){
                 presenter.update(this.object.getId(),
                         UserRequest.builder().name(name).address(address).telephone(telephone).build());
-            }else {
-                presenter.store(UserRequest.builder().name(name).address(address).telephone(telephone).build());
-
             }
         }
     }
