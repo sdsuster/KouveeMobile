@@ -17,7 +17,6 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 public interface MemberService {
-
     String path = "api/user";
 
     @GET(path+"/{id}")
@@ -31,6 +30,7 @@ public interface MemberService {
 
     @PUT(path+"/{id}")
     Call<BaseResponse<User>> update(@Path("id") Long id, @Body UserRequest request);
+
     @DELETE(path+"/{id}")
     Call<BaseResponse<User>> delete(@Path("id") Long id);
 
