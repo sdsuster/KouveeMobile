@@ -49,6 +49,8 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
     TextView totalProductTV;
     @BindView(R.id.supplierTV)
     TextView supplierTV;
+    @BindView(R.id.supplierTTV)
+    TextView supplierTTV;
     @BindView(R.id.createdByTV)
     TextView createdByTV;
     @BindView(R.id.updatedByTV)
@@ -94,6 +96,7 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
         noPOTV.setText(object.getNoPO());
         totalTV.setText("Rp " + String.valueOf(object.getTotal()));
         totalProductTV.setText(String.valueOf(object.getTotalProduct()));
+        supplierTTV.setText(String.valueOf(object.getSupplier().getTelephone()));
         supplierTV.setText(String.valueOf(object.getSupplier().getName()));
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));

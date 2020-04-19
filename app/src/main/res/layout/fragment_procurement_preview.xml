@@ -67,6 +67,20 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
                 android:alpha=".6"
+                android:text="Total Produk"/>
+            <TextView
+                android:id="@+id/totalProductTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/procurement_totalProduct_transition"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
                 android:text="Supplier"/>
             <TextView
                 android:id="@+id/supplierTV"
@@ -81,14 +95,15 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
                 android:alpha=".6"
-                android:text="Total Produk"/>
+                android:text="No. Telepon Supplier"/>
             <TextView
-                android:id="@+id/totalProductTV"
+                android:id="@+id/supplierTTV"
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-                android:transitionName="@string/procurement_totalProduct_transition"/>
+                android:transitionName="@string/procurement_supplier_transition"/>
+
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
