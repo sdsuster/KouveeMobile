@@ -89,6 +89,33 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
                 android:transitionName="@string/procurement_totalProduct_transition"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="DIBUAT"/>
+
+            <TextView
+                android:id="@+id/createdByTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="DIPERBAHARUI"/>
+            <TextView
+                android:id="@+id/updatedByTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

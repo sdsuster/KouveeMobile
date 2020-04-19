@@ -49,6 +49,10 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
     TextView totalProductTV;
     @BindView(R.id.supplierTV)
     TextView supplierTV;
+    @BindView(R.id.createdByTV)
+    TextView createdByTV;
+    @BindView(R.id.updatedByTV)
+    TextView updatedByTV;
 
 
     public static final String ARG_PARAM1 = "object";
@@ -91,6 +95,8 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
         totalTV.setText("Rp " + String.valueOf(object.getTotal()));
         totalProductTV.setText(String.valueOf(object.getTotalProduct()));
         supplierTV.setText(String.valueOf(object.getSupplier().getName()));
+        createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
+        updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
         loadingDialog = ProgressDialogAlert.create(getActivity());
     }
     @Override
