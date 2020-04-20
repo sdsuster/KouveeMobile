@@ -29,6 +29,7 @@ import com.startdown.kouvee.utils.Session;
 import com.startdown.kouvee.views.fragments.MasterAnimalFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalSizeFragment;
 import com.startdown.kouvee.views.fragments.MasterMemberFragment;
+import com.startdown.kouvee.views.fragments.MasterProcurementFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
 import com.startdown.kouvee.views.fragments.MasterServiceFragment;
@@ -90,6 +91,10 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.animal:{
                             fragment = new MasterAnimalFragment();
+                            break;
+                        }
+                        case R.id.procurement:{
+                            fragment = new MasterProcurementFragment();
                             break;
                         }
                         case R.id.logout:{

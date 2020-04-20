@@ -76,4 +76,9 @@
     <string name="service_price_type_transition">service_price_type_transition</string>
     <string name="service_price_price_transition">service_price_price_transition</string>
 
+    <string name="procurement_noPO_transition">procurement_noPO_transition</string>
+    <string name="procurement_total_transition">procurement_total_transition</string>
+    <string name="procurement_totalProduct_transition">procurement_totalProduct_transition</string>
+    <string name="procurement_supplier_transition">procurement_supplier_transition</string>
+
 </resources>
