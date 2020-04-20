@@ -47,8 +47,6 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.ViewHolder
     public void onBindViewHolder(@NonNull MemberAdapter.ViewHolder holder, int position) {
 
         User memberData = memberDatas.get(position);
-        if(memberData.getRole()==null) {
-            holder.roleTV.setSelected(memberData.getRole().isCustomer());
             holder.updatedByTV.setText(String.format("%s - %s",
                     memberData.getUpdatedBy(),
                     Formatting.formatDate(memberData.getUpdated())));
@@ -62,7 +60,6 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.ViewHolder
                 Picasso.get().load(Formatting.getServerImgUrl(memberData.getPhotoUrl())).into(holder.photoUser);
             } else {
                 Picasso.get().load(R.drawable.ic_person_outline_black_24dp).into(holder.photoUser);
-            }
         }
         ViewCompat.setTransitionName(holder.nameTV, String.valueOf(position) + "_name");
         ViewCompat.setTransitionName(holder.usernameTV, String.valueOf(position) + "_username");
@@ -112,7 +109,7 @@ public class MemberAdapter extends RecyclerView.Adapter<MemberAdapter.ViewHolder
 
         @BindView(R.id.verifiedTV)
         public TextView verifiedTV;
-        public TextView roleTV;
+
         @BindView(R.id.updatedByTV)
         public TextView updatedByTV;
 

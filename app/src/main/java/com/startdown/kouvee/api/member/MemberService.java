@@ -22,7 +22,7 @@ public interface MemberService {
     @GET(path+"/{id}")
     Call<BaseResponse<User>> getById(@Path("id") Long id);
 
-    @GET(path)
+    @GET(path+"/page/member")
     Call<BaseResponse<List<User>>> getAll();
 
     @POST(path)
@@ -30,6 +30,7 @@ public interface MemberService {
 
     @PUT(path+"/{id}")
     Call<BaseResponse<User>> update(@Path("id") Long id, @Body UserRequest request);
+
     @DELETE(path+"/{id}")
     Call<BaseResponse<User>> delete(@Path("id") Long id);
 

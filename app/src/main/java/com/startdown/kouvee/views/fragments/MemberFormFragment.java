@@ -23,6 +23,7 @@ import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.member.MemberContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.user.User;
+import com.startdown.kouvee.models.user.UserRequest;
 import com.startdown.kouvee.presenters.MemberPresenter;
 import com.startdown.kouvee.utils.FormValidation;
 import com.startdown.kouvee.utils.InputValidatorHelper;
@@ -158,17 +159,11 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
             nameTL.setError("Panjang tidak boleh melebihi 20");
             valid = false;
         }
-        if(InputValidatorHelper.isNullOrEmpty(address)){
-            addressTL.setError("Tidak boleh kosong");
-            valid = false;
-        }else if(address.length() > 20){
-            addressTL.setError("Panjang Alamat tidak boleh melebihi 20");
+        if(address.length() > 150){
+            addressTL.setError("Panjang Alamat tidak boleh melebihi 150");
             valid = false;
         }
-        if(InputValidatorHelper.isNullOrEmpty(telephone)){
-            telephoneTL.setError("Tidak boleh kosong");
-            valid = false;
-        }else if(telephone.length() > 20){
+        if(telephone.length() > 20){
             telephoneTL.setError("Panjang tidak boleh melebihi 20");
             valid = false;
         }
@@ -177,21 +172,17 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
 
     @Override
     public void submit() {
-//        String name = nameTL.getEditText().getText().toString();
-//        String username = usernameTL.getEditText().getText().toString();
-//        String address = addressTL.getEditText().getText().toString();
-//        String telephone = telephoneTL.getEditText().getText().toString();
-//        if(validation()){
-//            hideKeyboard();
-//            loadingDialog.show();
-//            if(isEdit){
-//                presenter.update(this.object.getId(),
-//                        MemberRequest.builder().name(name).address(address).telephone(telephone).build());
-//            }else {
-//                presenter.store(MemberRequest.builder().name(name).address(address).telephone(telephone).build());
-//
-//            }
-//        }
+        String name = nameTL.getEditText().getText().toString();
+        String address = addressTL.getEditText().getText().toString();
+        String telephone = telephoneTL.getEditText().getText().toString();
+        if(validation()){
+            hideKeyboard();
+            loadingDialog.show();
+            if(isEdit){
+                presenter.update(this.object.getId(),
+                        UserRequest.builder().name(name).address(address).telephone(telephone).build());
+            }
+        }
     }
 
 
