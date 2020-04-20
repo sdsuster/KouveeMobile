@@ -1,6 +1,5 @@
 package com.startdown.kouvee.api.procurement;
 
-import com.startdown.kouvee.api.animal.AnimalService;
 import com.startdown.kouvee.api.base.BaseAPI;
 
 

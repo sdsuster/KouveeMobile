@@ -6,12 +6,9 @@ import com.startdown.kouvee.contracts.base.BasePresenter;
 import com.startdown.kouvee.contracts.base.BaseView;
 import com.startdown.kouvee.models.procurement.Procurement;
 import com.startdown.kouvee.models.procurement.ProcurementRequest;
-import com.startdown.kouvee.models.product.Product;
-import com.startdown.kouvee.models.product.ProductRequest;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.supplier.Supplier;
 import com.startdown.kouvee.presenters.ProcurementPresenter;
-import com.startdown.kouvee.presenters.ProductPresenter;
 
 import java.util.List;
 

@@ -31,16 +31,12 @@ import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.procurement.ProcurementContract;
-import com.startdown.kouvee.contracts.product.ProductContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.procurement.Procurement;
-import com.startdown.kouvee.models.product.Product;
 import com.startdown.kouvee.presenters.ProcurementPresenter;
-import com.startdown.kouvee.presenters.ProductPresenter;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.adapter.ProcurementAdapter;
-import com.startdown.kouvee.views.adapter.ProductAdapter;
 
 import java.util.List;
 

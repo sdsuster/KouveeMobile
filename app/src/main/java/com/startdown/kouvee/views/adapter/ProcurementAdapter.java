@@ -3,7 +3,6 @@ package com.startdown.kouvee.views.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,12 +10,9 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.squareup.picasso.Picasso;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.models.procurement.Procurement;
-import com.startdown.kouvee.models.product.Product;
 import com.startdown.kouvee.utils.CurrencyID;
-import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 
 import java.util.List;

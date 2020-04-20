@@ -4,15 +4,12 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,44 +19,25 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.datepicker.MaterialDatePicker;
-import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
 import com.startdown.kouvee.R;
-import com.startdown.kouvee.contracts.animal.AnimalContract;
 import com.startdown.kouvee.contracts.procurement.ProcurementContract;
-import com.startdown.kouvee.models.animal.Animal;
-import com.startdown.kouvee.models.animal.AnimalRequest;
-import com.startdown.kouvee.models.animal_size.AnimalSize;
-import com.startdown.kouvee.models.animal_type.AnimalType;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.procurement.Procurement;
 import com.startdown.kouvee.models.procurement.ProcurementRequest;
 import com.startdown.kouvee.models.supplier.Supplier;
-import com.startdown.kouvee.models.user.User;
-import com.startdown.kouvee.presenters.AnimalPresenter;
 import com.startdown.kouvee.presenters.ProcurementPresenter;
 import com.startdown.kouvee.utils.FormValidation;
 import com.startdown.kouvee.utils.InputValidatorHelper;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.utils.ProgressDialogAlert;
-import com.startdown.kouvee.views.adapter.AnimalSizeSpinnerAdapter;
-import com.startdown.kouvee.views.adapter.AnimalTypeSpinnerAdapter;
 import com.startdown.kouvee.views.adapter.SupplierSpinnerAdapter;
-import com.startdown.kouvee.views.adapter.UserSpinnerAdapter;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
-import lombok.val;
 
 /**
  * A simple {@link Fragment} subclass.

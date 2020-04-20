@@ -1,6 +1,5 @@
 package com.startdown.kouvee.models.procurement;
 
-import com.startdown.kouvee.models.supplier.Supplier;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

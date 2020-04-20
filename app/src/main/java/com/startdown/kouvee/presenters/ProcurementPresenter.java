@@ -1,10 +1,7 @@
 package com.startdown.kouvee.presenters;
 
-import android.net.Uri;
 import android.util.Log;
 
-import com.startdown.kouvee.api.file.FileService;
-import com.startdown.kouvee.api.file.FileServiceProvider;
 import com.startdown.kouvee.api.procurement.ProcurementService;
 import com.startdown.kouvee.api.procurement.ProcurementServiceProvider;
 import com.startdown.kouvee.api.supplier.SupplierService;

@@ -2,8 +2,6 @@ package com.startdown.kouvee.api.procurement;
 
 import com.startdown.kouvee.models.procurement.Procurement;
 import com.startdown.kouvee.models.procurement.ProcurementRequest;
-import com.startdown.kouvee.models.product.Product;
-import com.startdown.kouvee.models.product.ProductRequest;
 import com.startdown.kouvee.models.base.BaseResponse;
 
 import java.util.List;
