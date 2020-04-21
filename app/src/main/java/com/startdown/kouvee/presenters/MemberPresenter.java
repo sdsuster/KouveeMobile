@@ -1,6 +1,8 @@
 package com.startdown.kouvee.presenters;
 
 
+import android.util.Log;
+
 import com.startdown.kouvee.api.member.MemberService;
 import com.startdown.kouvee.api.member.MemberServiceProvider;
 import com.startdown.kouvee.contracts.member.MemberContract;
@@ -124,6 +126,27 @@ public class MemberPresenter implements MemberContract.Presenter {
                 view.onError(t.getLocalizedMessage());
             }
         });
+    }
+
+    @Override
+    public void changeRole(Long id, String role) {
+        memberService.changeRole(id, role).enqueue(new Callback<BaseResponse<User>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
+                if(response.isSuccessful()){
+                    view.onStoreUpdateReady(response.body());
+                }else {
+                    view.onError("Gagal mengubah data.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+
+            }
+        });
+
     }
 
     @Override

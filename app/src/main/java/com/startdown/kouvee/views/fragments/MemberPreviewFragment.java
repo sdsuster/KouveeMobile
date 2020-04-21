@@ -57,6 +57,8 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
     TextView updatedBYTV;
 
 
+
+
     public static final String ARG_PARAM1 = "object";
 
     AlertDialog loadingDialog;
@@ -112,7 +114,7 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
 
     @Override
     public int customMenu() {
-        return R.menu.preview_action_menu;
+        return R.menu.preview_action_menu_member;
     }
 
     @Override
@@ -124,6 +126,10 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
             }
             case R.id.action_edit:{
                 edit();
+                break;
+            }
+            case R.id.action_change_role:{
+                 changeRole();
                 break;
             }
         }
@@ -155,6 +161,18 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
                 });
         alertDialog.create();
         alertDialog.show();
+    }
+
+    private void changeRole(){
+        getFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
+                        R.anim.slide_out_right, R.anim.slide_in_right)
+                .replace(R.id.container, ChangeRoleFormFragment.newInstance(object, this))
+                .addToBackStack(null)
+                .commit();
+
+        BottomAppBar appBar = getActivity().findViewById(R.id.bar);
+        appBar.getMenu().clear();
     }
 
     @Override
