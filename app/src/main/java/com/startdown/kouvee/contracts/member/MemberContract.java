@@ -21,6 +21,7 @@ public class MemberContract {
         void update(Long id, UserRequest user);
         void delete(Long id);
         void search(String keyword);
+        void changeRole(Long id, String role);
     }
     public  interface View extends BaseView<MemberPresenter>{
         default void onReady(BaseResponse<List<User>> list){};

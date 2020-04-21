@@ -27,6 +27,7 @@
     <string name="type">Jenis</string>
     <string name="user">Pemilik</string>
     <string name="birthDate">Tanggal Lahir</string>
+    <string name="role">Role</string>
 
     <string name="save">Simpan</string>
     <string name="browse">Pilih Gambar</string>
