@@ -35,5 +35,6 @@ public class User extends Animalia {
 
     private Date deletedAt;
 
+    private Date birthDate;
 
 }

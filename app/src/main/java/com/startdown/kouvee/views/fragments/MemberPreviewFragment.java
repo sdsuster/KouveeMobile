@@ -51,6 +51,8 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
     TextView addressTV;
     @BindView(R.id.telephoneTV)
     TextView telephoneTV;
+    @BindView(R.id.birthDateTV)
+    TextView birthDateTV;
     @BindView(R.id.verifiedTV)
     TextView verifiedTV;
     @BindView(R.id.updatedByTV)
@@ -100,6 +102,11 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
             usernameTV.setText(object.getUsername());
             addressTV.setText(object.getAddress());
             telephoneTV.setText(object.getTelephone());
+            if(object.getBirthDate()!=null){
+                birthDateTV.setText(Formatting.formatDate(object.getBirthDate()));
+            } else {
+                birthDateTV.setText("-");
+            }
             verifiedTV.setSelected(object.isVerified());
             updatedBYTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
             loadingDialog = ProgressDialogAlert.create(getActivity());
