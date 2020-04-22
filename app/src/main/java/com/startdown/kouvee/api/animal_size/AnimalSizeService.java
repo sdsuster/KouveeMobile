@@ -16,6 +16,7 @@ import retrofit2.http.Path;
 
 public interface AnimalSizeService {
     String path = "api/animal-size";
+    String pathForServicePrice = "api/service-price/available/animal-size";
 
     @GET(path+"/{id}")
     Call<BaseResponse<AnimalSize>> getById(@Path("id") Long id);
@@ -33,4 +34,7 @@ public interface AnimalSizeService {
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<AnimalSize>>> search(@Path("keyword") String keyword);
+
+    @GET(pathForServicePrice+"/{idService}/{idAnimalType}")
+    Call<BaseResponse<List<AnimalSize>>> getAvailableAnimalSize(@Path("idService") Long idService, @Path("idAnimalType") Long idAnimalType);
 }

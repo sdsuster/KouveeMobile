@@ -12,4 +12,5 @@
     <dimen name="mediumMargin">16dp</dimen>
     <dimen name="largeMargin">32dp</dimen>
     <dimen name="extraLargeMargin">48dp</dimen>
+    <dimen name="grid_expected_size">100dp</dimen>
 </resources>
