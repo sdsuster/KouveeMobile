@@ -105,6 +105,11 @@ public class EmployeeActivity extends AppCompatActivity {
                             fragment = new ChangePasswordFragment();
                             break;
                         }
+                        case R.id.csMode:{
+                            startActivity(new Intent(EmployeeActivity.this, CustomerServiceActivity.class));
+                            finish();
+                            break;
+                        }
                     }
                     if(fragment != null){
                         getSupportFragmentManager().beginTransaction()

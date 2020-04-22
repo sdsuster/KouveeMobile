@@ -74,6 +74,11 @@ public class CustomerServiceActivity extends AppCompatActivity {
                             fragment = new ChangePasswordFragment();
                             break;
                         }
+                        case R.id.ownerMode:{
+                            startActivity(new Intent(CustomerServiceActivity.this, EmployeeActivity.class));
+                            finish();
+                            break;
+                        }
                     }
                     if(item.getItemId() == R.id.animal){
                         idIcon = R.drawable.ic_add_black_24dp;

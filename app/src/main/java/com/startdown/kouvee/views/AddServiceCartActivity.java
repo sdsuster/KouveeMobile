@@ -1,16 +1,22 @@
 package com.startdown.kouvee.views;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.AlertDialog;
+import android.app.SearchManager;
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.MenuItem;
+import android.view.View;
 import android.view.ViewGroup;
 
 import com.ethanhua.skeleton.RecyclerViewSkeletonScreen;
 import com.ethanhua.skeleton.Skeleton;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
@@ -31,7 +37,8 @@ import java.util.List;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
-public class AddServiceCartActivity extends AppCompatActivity implements ServiceCartContract.View,
+public class AddServiceCartActivity extends AppCompatActivity implements SearchView.OnQueryTextListener,
+        ServiceCartContract.View,
         OnAdapterItemClickListener<ServicePriceCartAdapter.ViewHolder, ServicePrice> {
 
     public static final String ARG_ANIMALID = "ANIMALID";
@@ -42,6 +49,13 @@ public class AddServiceCartActivity extends AppCompatActivity implements Service
     ServiceCartContract.Presenter presenter;
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
+
+    String query = "";
+    SearchView searchView;
+
+    MenuItem searchMenuItem;
+
+    MaterialToolbar toolbar;
 
     ServicePriceCartAdapter adapter;
 
@@ -54,6 +68,29 @@ public class AddServiceCartActivity extends AppCompatActivity implements Service
         setContentView(R.layout.activity_add_service_cart);
         ButterKnife.bind(this);
         loadingDialog = ProgressDialogAlert.create(this);
+        toolbar = findViewById(R.id.toolbar);
+
+
+
+        SearchManager searchManager = (SearchManager)
+                this.getSystemService(Context.SEARCH_SERVICE);
+        searchMenuItem = toolbar.getMenu().findItem(R.id.action_search);
+        searchView = (SearchView) searchMenuItem.getActionView();
+
+        searchView.setSearchableInfo(searchManager.
+                getSearchableInfo(this.getComponentName()));
+        searchView.setSubmitButtonEnabled(true);
+        searchView.setOnQueryTextListener(this);
+        searchView.setOnQueryTextFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if(!b) {
+                    searchMenuItem.collapseActionView();
+                    searchView.setQuery("", false);
+                }
+            }
+        });
+
         initRecyclerView();
         new ServiceCartPresenter(this);
     }
@@ -64,6 +101,7 @@ public class AddServiceCartActivity extends AppCompatActivity implements Service
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
         skeleton();
+
     }
 
     private void skeleton(){
@@ -102,7 +140,7 @@ public class AddServiceCartActivity extends AppCompatActivity implements Service
     @Override
     protected void onResume() {
         super.onResume();
-        presenter.loadServicePriceByAnimalId(id, "");
+        presenter.loadServicePriceByAnimalId(id, query);
     }
 
     @Override
@@ -126,6 +164,21 @@ public class AddServiceCartActivity extends AppCompatActivity implements Service
                 .findViewById(android.R.id.content)).getChildAt(0);
         Snackbar.make(viewGroup, "Berhasil menambah ke keranjang", BaseTransientBottomBar.LENGTH_LONG)
                 .show();
+    }
+
+    @Override
+    public boolean onQueryTextSubmit(String query) {
+        skeleton();
+        presenter.loadServicePriceByAnimalId(id, query);
+        this.query = query;
+        return true;
+    }
+    @Override
+    public boolean onQueryTextChange(String newText) {
+        if (newText.equals("")){
+            presenter.loadServicePriceByAnimalId(id, "");
+        }
+        return true;
     }
 
 }
