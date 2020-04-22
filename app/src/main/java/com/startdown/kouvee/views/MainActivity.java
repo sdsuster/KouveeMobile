@@ -38,13 +38,13 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
     Callback loginRefreshCallback =new Callback<BaseResponse<User>>() {
         @Override
         public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
-            startActivity(new Intent(MainActivity.this, EmployeeActivity.class));
+            startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
             finish();
         }
 
         @Override
         public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
-
+            t.printStackTrace();
         }
     };
 

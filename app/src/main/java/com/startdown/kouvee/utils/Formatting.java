@@ -12,6 +12,7 @@ public class Formatting {
         return Configuration.BaseAPI+path.replaceFirst("/", "");
     }
     public static String formatDate(Date date){
+        if(date == null) return  "-";
         return  dateFormat.format(date);
     }
 }

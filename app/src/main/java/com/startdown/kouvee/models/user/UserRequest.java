@@ -1,4 +1,9 @@
 package com.startdown.kouvee.models.user;
+import com.startdown.kouvee.models.animalia.AnimaliaRequest;
+import com.startdown.kouvee.models.base.BaseRequest;
+
+import java.util.Date;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,5 +25,7 @@ public class UserRequest {
     private String telephone;
 
     private String address;
+    private String name;
+    private String birthDate;
 
 }

@@ -21,5 +21,4 @@ public class Animal extends Animalia {
     private AnimalType type;
     private AnimalSize size;
     private User user;
-    private Date birthDate;
 }

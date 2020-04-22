@@ -326,6 +326,8 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
         }, ready?20:300);
     }
 
+
+
     @Override
     public void onReadyAnimalType(final BaseResponse<List<AnimalType>> data) {
         new Handler().postDelayed(new Runnable() {

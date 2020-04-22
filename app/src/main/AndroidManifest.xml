@@ -17,6 +17,9 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:targetApi="m">
+        <activity android:name=".views.AddServiceCartActivity"></activity>
+        <activity android:name=".views.ServiceCartActivity" />
+        <activity android:name=".views.CustomerServiceActivity" />
         <activity android:name=".views.EmployeeActivity" />
         <activity android:name=".views.UserActivity" />
         <activity android:name=".views.CameraActivity" />

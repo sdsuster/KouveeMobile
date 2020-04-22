@@ -50,7 +50,7 @@ public class UserSpinnerAdapter extends ArrayAdapter<User> {
         MaterialTextView label = (MaterialTextView) super.getView(position, convertView, parent);
         // Then you can get the current item using the values array (Users array) and the current position
         // You can NOW reference each method you has created in your bean object (User class)
-        label.setText(values.get(position).getName());
+        label.setText(values.get(position).getName() == null? values.get(position).getUsername():values.get(position).getName() );
 
         // And finally return your dynamic (or custom) view for each spinner item
         return label;
@@ -63,7 +63,7 @@ public class UserSpinnerAdapter extends ArrayAdapter<User> {
                                 ViewGroup parent) {
         AutoCompleteTextView label = (AutoCompleteTextView) super.getDropDownView(position, convertView, parent);
 //        label.setTextColor(Color.BLACK);
-        label.setText(values.get(position).getName());
+        label.setText(values.get(position).getName() == null? values.get(position).getUsername():values.get(position).getName() );
 
         return label;
     }
