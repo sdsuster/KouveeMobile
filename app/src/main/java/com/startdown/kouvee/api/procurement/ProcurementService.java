@@ -20,6 +20,9 @@ public interface ProcurementService {
     @GET(path+"/{id}")
     Call<BaseResponse<Procurement>> getById(@Path("id") Long id);
 
+    @PUT(path+"/done/{id}")
+    Call<BaseResponse<Procurement>> verifyProcurement(@Path("id") Long id);
+
     @GET(path)
     Call<BaseResponse<List<Procurement>>> getAll();
 

@@ -51,6 +51,46 @@ public class ProcurementPresenter implements ProcurementContract.Presenter {
     }
 
     @Override
+    public void loadDataByID(Long id) {
+        procurementService.getById(id).enqueue(new Callback<BaseResponse<Procurement>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<Procurement>> call, Response<BaseResponse<Procurement>> response) {
+                if(response.isSuccessful()){
+                    view.onReadyByID(response.body());
+                }else {
+                    view.onError("Gagal membuat data baru");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<Procurement>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
+    public void verify(Long id) {
+        procurementService.verifyProcurement(id).enqueue(new Callback<BaseResponse<Procurement>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<Procurement>> call, Response<BaseResponse<Procurement>> response) {
+                if(response.isSuccessful()){
+                    Log.d(TAG, "onResponse: "+response.body().getStatus());
+                    view.onVerifyReady(response.body());
+                }else {
+                    view.onError("Gagal mengkonfirmasi pesanan");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<Procurement>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+
+    @Override
     public void store(ProcurementRequest Procurement) {
         procurementService.store(Procurement).enqueue(new Callback<BaseResponse<Procurement>>() {
             @Override
