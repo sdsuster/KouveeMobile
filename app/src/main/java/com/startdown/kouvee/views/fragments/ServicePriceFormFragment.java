@@ -169,7 +169,7 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
             }
         });
 
-        typeTL.setText("Pilih jenis service terlebih dahulu!");
+        typeTL.setText("Pilih jenis layanan terlebih dahulu!");
         typeTL.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
@@ -192,6 +192,16 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
 
         priceTL.getEditText().setText("Pilih ukuran hewan terlebih dahulu!");
         if(object != null){
+            nameTL.setEnabled(false);
+            typeTL.setEnabled(false);
+            sizeTL.setEnabled(false);
+            nameTL.setText(object.getService().getName());
+            typeTL.setText(object.getType().getName());
+            sizeTL.setText(object.getSize().getName());
+            idService = object.getService().getId().intValue();
+            idAnimalSize = object.getSize().getId().intValue();
+            idAnimalType = object.getType().getId().intValue();
+            priceTL.getEditText().setEnabled(true);
             priceTL.getEditText().setText(String.valueOf(object.getPrice()));
         }
     }
@@ -230,7 +240,6 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
                 presenter.update(this.object.getId(),
                         ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).service(idService).build());
             }else {
-                Log.d("masuk: ","store");
                 presenter.store(ServicePriceRequest.builder().price(price).size(idAnimalSize).type(idAnimalType).service(idService).build());
 
             }
@@ -331,6 +340,8 @@ public class ServicePriceFormFragment extends Fragment implements FormValidation
     @Override
     public void onResume() {
         super.onResume();
-        presenter.loadDataService();
+        if(!isEdit){
+            presenter.loadDataService();
+        }
     }
 }

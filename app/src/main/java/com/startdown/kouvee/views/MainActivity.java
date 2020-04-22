@@ -3,6 +3,7 @@ package com.startdown.kouvee.views;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -33,13 +34,32 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
     @BindView(R.id.btn_login)
     MaterialButton materialButton;
 
+    @BindView(R.id.btn_register)
+    MaterialButton btnRegister;
+
+    @BindView(R.id.message)
+    TextView message;
+
     SampleContract.Presenter presenter;
 
     Callback loginRefreshCallback =new Callback<BaseResponse<User>>() {
         @Override
         public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
-            startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
-            finish();
+
+//            startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
+//            finish();
+            if (response.isSuccessful()){
+                startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
+                finish();
+            }else if(response.code()==401){
+                message.setVisibility(View.VISIBLE);
+                message.setTextColor(Color.RED);
+                message.setText("Email Anda belum terverifikasi. Mohon lakukan verifikasi!");
+            }else if(response.code()==404){
+                message.setVisibility(View.VISIBLE);
+                message.setTextColor(Color.RED);
+                message.setText("Username atau password Anda salah!");
+            }
         }
 
         @Override
@@ -75,6 +95,16 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
                 Session.login(username, password, loginRefreshCallback);
             }
         });
+
+        btnRegister.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, RegisterActivity.class));
+                finish();
+            }
+        });
+
+        message.setVisibility(View.GONE);
     }
 
     @Override

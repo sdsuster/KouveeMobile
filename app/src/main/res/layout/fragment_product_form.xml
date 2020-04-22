@@ -17,7 +17,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="Produk"
+            app:title="Master Produk"
             app:layout_scrollFlags="scroll|snap"
             app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
 

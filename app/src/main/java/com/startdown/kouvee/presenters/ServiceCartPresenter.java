@@ -159,7 +159,7 @@ public class ServiceCartPresenter implements ServiceCartContract.Presenter {
                 if(response.isSuccessful()){
                     view.onCheckoutSuccess();
                 }else {
-                    view.onError("Gagal menghapus item.");
+                    view.onError("Gagal melakukan checkout.");
                 }
             }
 

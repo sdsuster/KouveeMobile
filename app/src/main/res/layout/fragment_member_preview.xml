@@ -16,7 +16,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:title="Master Data Customer"
+            app:title="Data Kustomer"
             app:layout_scrollFlags="scroll|snap"
             app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
 
@@ -83,7 +83,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
                 android:alpha=".6"
-                android:text="No.Tlp"/>
+                android:text="No. Telepon"/>
             <TextView
                 android:id="@+id/telephoneTV"
                 android:padding="@dimen/padding"
@@ -106,7 +106,20 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
                 android:transitionName="@string/supplier_address_transition"/>
-
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Tanggal Lahir"/>
+            <TextView
+                android:id="@+id/birthDateTV"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:transitionName="@string/animal_name_transition"/>
             <TextView
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"

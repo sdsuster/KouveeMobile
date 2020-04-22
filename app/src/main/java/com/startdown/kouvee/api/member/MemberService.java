@@ -18,11 +18,12 @@ import retrofit2.http.Path;
 
 public interface MemberService {
     String path = "api/user";
+    String changeRolePath = "api/admin/role";
 
     @GET(path+"/{id}")
     Call<BaseResponse<User>> getById(@Path("id") Long id);
 
-    @GET(path)
+    @GET(path+"/page/member")
     Call<BaseResponse<List<User>>> getAll();
 
     @POST(path)
@@ -30,9 +31,13 @@ public interface MemberService {
 
     @PUT(path+"/{id}")
     Call<BaseResponse<User>> update(@Path("id") Long id, @Body UserRequest request);
+
     @DELETE(path+"/{id}")
     Call<BaseResponse<User>> delete(@Path("id") Long id);
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<User>>> search(@Path("keyword") String keyword);
+
+    @PUT(changeRolePath+"/{id}/{role}")
+    Call<BaseResponse<User>> changeRole(@Path("id") Long id, @Path("role") String role);
 }

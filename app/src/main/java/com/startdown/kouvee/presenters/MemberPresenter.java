@@ -1,6 +1,8 @@
 package com.startdown.kouvee.presenters;
 
 
+import android.util.Log;
+
 import com.startdown.kouvee.api.member.MemberService;
 import com.startdown.kouvee.api.member.MemberServiceProvider;
 import com.startdown.kouvee.contracts.member.MemberContract;
@@ -8,6 +10,7 @@ import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.models.user.UserRequest;
 
+import java.lang.reflect.Member;
 import java.util.List;
 
 import retrofit2.Call;
@@ -34,27 +37,26 @@ public class MemberPresenter implements MemberContract.Presenter {
                 if (response.isSuccessful()){
                     view.onReady(response.body());
                 }else {
-                    view.onError("Gagal menarik data.");
+                    view.onError("Gagal menarik data");
                 }
             }
 
             @Override
             public void onFailure(Call<BaseResponse<List<User>>> call, Throwable t) {
                 view.onError(t.getLocalizedMessage());
-
             }
         });
     }
 
     @Override
-    public void store(UserRequest memberData) {
-        memberService.store(memberData).enqueue(new Callback<BaseResponse<User>>() {
+    public void store(UserRequest User) {
+        memberService.store(User).enqueue(new Callback<BaseResponse<User>>() {
             @Override
             public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
                 if(response.isSuccessful()){
                     view.onStoreUpdateReady(response.body());
                 }else {
-                    view.onError("Gagal membuat item baru.");
+                    view.onError("Gagal membuat data baru");
                 }
             }
 
@@ -67,8 +69,8 @@ public class MemberPresenter implements MemberContract.Presenter {
     }
 
     @Override
-    public void update(Long id, UserRequest memberData) {
-        memberService.update(id, memberData).enqueue(new Callback<BaseResponse<User>>() {
+    public void update(Long id, UserRequest User) {
+        memberService.update(id, User).enqueue(new Callback<BaseResponse<User>>() {
             @Override
             public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
                 if(response.isSuccessful()){
@@ -95,7 +97,7 @@ public class MemberPresenter implements MemberContract.Presenter {
                 if(response.isSuccessful()){
                     view.onDeleteReady(response.body());
                 }else {
-                    view.onError("Gagal menghapus item.");
+                    view.onError("Gagal menghapus data.");
                 }
             }
 
@@ -108,6 +110,7 @@ public class MemberPresenter implements MemberContract.Presenter {
 
     @Override
     public void search(String keyword) {
+
         memberService.search(keyword).enqueue(new Callback<BaseResponse<List<User>>>() {
             @Override
             public void onResponse(Call<BaseResponse<List<User>>> call, Response<BaseResponse<List<User>>> response) {
@@ -121,9 +124,29 @@ public class MemberPresenter implements MemberContract.Presenter {
             @Override
             public void onFailure(Call<BaseResponse<List<User>>> call, Throwable t) {
                 view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
+    public void changeRole(Long id, String role) {
+        memberService.changeRole(id, role).enqueue(new Callback<BaseResponse<User>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
+                if(response.isSuccessful()){
+                    view.onStoreUpdateReady(response.body());
+                }else {
+                    view.onError("Gagal mengubah data.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
 
             }
         });
+
     }
 
     @Override
@@ -131,5 +154,3 @@ public class MemberPresenter implements MemberContract.Presenter {
         loadData();
     }
 }
-
-

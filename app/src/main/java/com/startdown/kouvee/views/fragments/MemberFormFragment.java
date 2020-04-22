@@ -3,6 +3,7 @@ package com.startdown.kouvee.views.fragments;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,21 +17,30 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.member.MemberContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.user.User;
+import com.startdown.kouvee.models.user.UserRequest;
 import com.startdown.kouvee.presenters.MemberPresenter;
 import com.startdown.kouvee.utils.FormValidation;
 import com.startdown.kouvee.utils.InputValidatorHelper;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.utils.ProgressDialogAlert;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import butterknife.BindView;
 import butterknife.ButterKnife;
+import lombok.val;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -55,10 +65,14 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
     @BindView(R.id.telephoneTL)
     TextInputLayout telephoneTL;
 
+    @BindView(R.id.birthDateTL)
+    TextInputEditText birthDateTL;
+
     boolean isEdit;
 
     // TODO: Rename and change types of parameters
     private User object;
+    Date dateBirth;
 
     MemberPresenter presenter ;
 
@@ -121,6 +135,24 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
             }
         });
 
+        birthDateTL.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Log.d("BirthDate", "IN HERE");
+                val builder = MaterialDatePicker.Builder.datePicker();
+                val picker = builder.build();
+                picker.show(getFragmentManager(), picker.toString());
+
+                picker.addOnPositiveButtonClickListener(new MaterialPickerOnPositiveButtonClickListener<Long>() {
+                    @Override public void onPositiveButtonClick(Long selection) {
+                        birthDateTL.setText(picker.getHeaderText());
+                        dateBirth = new Date(selection * 1000);
+                        Log.d("ivana",dateBirth.toString());
+                    }
+                });
+            }
+        });
+
         saveBTN.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -158,17 +190,11 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
             nameTL.setError("Panjang tidak boleh melebihi 20");
             valid = false;
         }
-        if(InputValidatorHelper.isNullOrEmpty(address)){
-            addressTL.setError("Tidak boleh kosong");
-            valid = false;
-        }else if(address.length() > 20){
-            addressTL.setError("Panjang Alamat tidak boleh melebihi 20");
+        if(address.length() > 150){
+            addressTL.setError("Panjang Alamat tidak boleh melebihi 150");
             valid = false;
         }
-        if(InputValidatorHelper.isNullOrEmpty(telephone)){
-            telephoneTL.setError("Tidak boleh kosong");
-            valid = false;
-        }else if(telephone.length() > 20){
+        if(telephone.length() > 20){
             telephoneTL.setError("Panjang tidak boleh melebihi 20");
             valid = false;
         }
@@ -177,21 +203,29 @@ public class MemberFormFragment extends Fragment implements FormValidation, Memb
 
     @Override
     public void submit() {
-//        String name = nameTL.getEditText().getText().toString();
-//        String username = usernameTL.getEditText().getText().toString();
-//        String address = addressTL.getEditText().getText().toString();
-//        String telephone = telephoneTL.getEditText().getText().toString();
-//        if(validation()){
-//            hideKeyboard();
-//            loadingDialog.show();
-//            if(isEdit){
-//                presenter.update(this.object.getId(),
-//                        MemberRequest.builder().name(name).address(address).telephone(telephone).build());
-//            }else {
-//                presenter.store(MemberRequest.builder().name(name).address(address).telephone(telephone).build());
-//
-//            }
-//        }
+        String date = "";
+        String name = nameTL.getEditText().getText().toString();
+        String address = addressTL.getEditText().getText().toString();
+        String telephone = telephoneTL.getEditText().getText().toString();
+        String birthDate = birthDateTL.getText().toString();
+        try {
+            Date birtdate =new SimpleDateFormat("dd MMM yyyy").parse(birthDate);
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+            date = formatter.format(birtdate);
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        if(validation()){
+            hideKeyboard();
+            loadingDialog.show();
+            if(isEdit){
+                presenter.update(this.object.getId(),
+                        UserRequest.builder().name(name).address(address).telephone(telephone).birthDate(date).build());
+
+            }else{
+               presenter.store (UserRequest.builder().name(name).address(address).telephone(telephone).birthDate(date).build());
+            }
+        }
     }
 
 

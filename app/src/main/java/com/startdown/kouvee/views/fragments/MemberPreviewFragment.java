@@ -51,11 +51,14 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
     TextView addressTV;
     @BindView(R.id.telephoneTV)
     TextView telephoneTV;
+    @BindView(R.id.birthDateTV)
+    TextView birthDateTV;
     @BindView(R.id.verifiedTV)
     TextView verifiedTV;
     @BindView(R.id.updatedByTV)
     TextView updatedBYTV;
-    TextView roleTV;
+
+
 
 
     public static final String ARG_PARAM1 = "object";
@@ -94,17 +97,20 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
     }
 
     private void initView(){
-        if(object.getRole()==null) {
-            roleTV.setSelected(object.getRole().isCustomer());
             nameTV.setText(object.getName());
             emailTV.setText(object.getEmail());
             usernameTV.setText(object.getUsername());
             addressTV.setText(object.getAddress());
             telephoneTV.setText(object.getTelephone());
+            if(object.getBirthDate()!=null){
+                birthDateTV.setText(Formatting.formatDate(object.getBirthDate()));
+            } else {
+                birthDateTV.setText("-");
+            }
             verifiedTV.setSelected(object.isVerified());
             updatedBYTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
             loadingDialog = ProgressDialogAlert.create(getActivity());
-        }
+
     }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -115,7 +121,7 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
 
     @Override
     public int customMenu() {
-        return R.menu.preview_action_menu;
+        return R.menu.preview_action_menu_member;
     }
 
     @Override
@@ -125,25 +131,29 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
                 delete();
                 break;
             }
-//            case R.id.action_edit:{
-//                edit();
-//                break;
-//            }
+            case R.id.action_edit:{
+                edit();
+                break;
+            }
+            case R.id.action_change_role:{
+                 changeRole();
+                break;
+            }
         }
     }
 
-//    private void edit(){
-//        getFragmentManager().beginTransaction()
-//                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
-//                        R.anim.slide_out_right, R.anim.slide_in_right)
-//                .replace(R.id.container, MemberFormFragment.newInstance(object, this))
-//                .addToBackStack(null)
-//                .commit();
-//
-//
-//        BottomAppBar appBar = getActivity().findViewById(R.id.bar);
-//        appBar.getMenu().clear();
-//    }
+    private void edit(){
+        getFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
+                        R.anim.slide_out_right, R.anim.slide_in_right)
+                .replace(R.id.container, MemberFormFragment.newInstance(object, this))
+                .addToBackStack(null)
+                .commit();
+
+
+        BottomAppBar appBar = getActivity().findViewById(R.id.bar);
+        appBar.getMenu().clear();
+    }
 
     private void delete(){
         MessageBoxDialog alertDialog = MessageBoxDialog.builder(getContext())
@@ -158,6 +168,18 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
                 });
         alertDialog.create();
         alertDialog.show();
+    }
+
+    private void changeRole(){
+        getFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
+                        R.anim.slide_out_right, R.anim.slide_in_right)
+                .replace(R.id.container, ChangeRoleFormFragment.newInstance(object, this))
+                .addToBackStack(null)
+                .commit();
+
+        BottomAppBar appBar = getActivity().findViewById(R.id.bar);
+        appBar.getMenu().clear();
     }
 
     @Override

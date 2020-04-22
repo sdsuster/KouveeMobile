@@ -231,23 +231,6 @@ public class MasterMemberFragment extends Fragment implements MemberContract.Vie
         return true;
     }
 
-//    @Override
-//    public void onAdd() {
-//        FragmentManager fragmentManager= getFragmentManager();
-//
-//        setExitTransition(null);
-//        FragmentTransaction fragTransaction = fragmentManager.beginTransaction();
-//        fragTransaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
-//                R.anim.slide_out_right, R.anim.slide_in_right);
-//        MemberFormFragment f = new MemberFormFragment();
-//        fragTransaction.add(R.id.container, f);
-//        fragTransaction.addToBackStack(getTag());
-//        fragTransaction.commit();
-//
-//        fragmentParentAction = f;
-//        actionMenuId = 0;
-//    }
-
     @Override
     public void onSearch() {
         searchMenuItem.expandActionView();

@@ -2,6 +2,7 @@ package com.startdown.kouvee.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 import com.startdown.kouvee.api.AuthService.AuthService;
 import com.startdown.kouvee.api.AuthService.AuthServiceProvider;
@@ -12,6 +13,8 @@ import com.startdown.kouvee.models.user.UserRequest;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
 
 public class Session {
 
@@ -38,6 +41,8 @@ public class Session {
                         if (response.isSuccessful()){
                             fetchUser(response);
                             callback.onResponse(call, response);
+                        }else{
+                            callback.onResponse(call, response);
                         }
                     }
 
@@ -56,8 +61,6 @@ public class Session {
                     if(response.isSuccessful()){
                         fetchUser(response);
                         callback.onResponse(call, response);
-
-
                     }else {
 
                         user = null;

@@ -80,4 +80,10 @@
         <item name="android:minHeight">48dp</item>
     </style>
 
+    <style name="MyAlertDialogStyle" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:background">@color/colorSurface</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
 </resources>

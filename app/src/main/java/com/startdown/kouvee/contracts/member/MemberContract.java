@@ -17,10 +17,11 @@ import java.util.List;
 public class MemberContract {
     public interface Presenter extends BasePresenter{
         void loadData();
-        void store(UserRequest memberData);
+        void store(UserRequest user);
         void update(Long id, UserRequest user);
         void delete(Long id);
         void search(String keyword);
+        void changeRole(Long id, String role);
     }
     public  interface View extends BaseView<MemberPresenter>{
         default void onReady(BaseResponse<List<User>> list){};
