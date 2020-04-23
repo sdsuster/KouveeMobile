@@ -97,9 +97,7 @@ public class AnimalUserPreviewFragment extends Fragment implements ParentActionH
         } else {
             birthDateTV.setText("-");
         }
-        if(object.getUser()==null){
             userTV.setText(String.valueOf(object.getUser().getUsername()));
-        }
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
         loadingDialog = ProgressDialogAlert.create(getActivity());
