@@ -94,8 +94,16 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
     private void initView(){
 
         nameTV.setText(object.getName());
-        sizeTV.setText(String.valueOf(object.getSize().getName()));
-        typeTV.setText(String.valueOf(object.getType().getName()));
+        if(object.getSize()!=null){
+            sizeTV.setText(String.valueOf(object.getSize().getName()));
+        } else{
+            sizeTV.setText("-");
+        }
+        if(object.getType()!=null){
+            typeTV.setText(String.valueOf(object.getType().getName()));
+        } else{
+            typeTV.setText("-");
+        }
         if(object.getBirthDate()!=null){
             birthDateTV.setText(Formatting.formatDate(object.getBirthDate()));
         } else {
