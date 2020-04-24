@@ -28,6 +28,17 @@
         </item>
     </group>
     <group android:checkableBehavior="none">
+        <item android:title="Pengguna" android:icon="@drawable/ic_pets_black_24dp">
+            <menu>
+                <item
+                    android:title="Daftar Hewan"
+                    android:icon="@drawable/ic_pets_black_24dp"
+                    android:id="@+id/animal_user">
+                </item>
+            </menu>
+        </item>
+    </group>
+    <group android:checkableBehavior="none">
         <item android:title="Akun" android:icon="@drawable/ic_pets_black_24dp">
             <menu>
                 <item

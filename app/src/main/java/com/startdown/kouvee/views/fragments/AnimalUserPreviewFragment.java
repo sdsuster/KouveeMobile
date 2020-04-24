@@ -90,14 +90,24 @@ public class AnimalUserPreviewFragment extends Fragment implements ParentActionH
     private void initView(){
 
         nameTV.setText(object.getName());
-        sizeTV.setText(String.valueOf(object.getSize().getName()));
-        typeTV.setText(String.valueOf(object.getType().getName()));
+        if(object.getSize()!=null) {
+            sizeTV.setText(String.valueOf(object.getSize().getName()));
+        }else{
+            sizeTV.setText("-");
+        }
+        if(object.getType()!=null) {
+            typeTV.setText(String.valueOf(object.getType().getName()));
+        }else{
+            typeTV.setText("-");
+        }
         if(object.getBirthDate()!=null){
             birthDateTV.setText(Formatting.formatDate(object.getBirthDate()));
         } else {
             birthDateTV.setText("-");
         }
+
             userTV.setText(String.valueOf(object.getUser().getUsername()));
+
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
         loadingDialog = ProgressDialogAlert.create(getActivity());
