@@ -306,7 +306,6 @@ public class AnimalUserFormFragment extends Fragment implements  FormValidation,
 //        }, ready?20:300);
 //    }
 
-    @Override
     public void onReadyAnimalSize(final BaseResponse<List<AnimalSize>> data) {
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -315,15 +314,18 @@ public class AnimalUserFormFragment extends Fragment implements  FormValidation,
                         R.layout.dropdown_menu_popup_item1,
                         data.getData());
                 sizeTL.setAdapter(adapter);
-                if( object!= null) {
-                    sizeTL.setText(object.getSize().getName());
+                if(object!=null)
+                {
+                    if(object.getSize()!=null){
+                        sizeTL.setText(object.getSize().getName());
+                    }else{
+                        sizeTL.setText("-");
+                    }
                     idAnimalSize = object.getSize().getId().intValue();
                 }
             }
         }, ready?20:300);
     }
-
-
 
     @Override
     public void onReadyAnimalType(final BaseResponse<List<AnimalType>> data) {
@@ -334,8 +336,13 @@ public class AnimalUserFormFragment extends Fragment implements  FormValidation,
                         R.layout.dropdown_menu_popup_item2,
                         data.getData());
                 typeTL.setAdapter(adapter);
-                if( object!= null) {
-                    typeTL.setText(object.getType().getName());
+                if(object!=null)
+                {
+                    if(object.getType()!=null){
+                        typeTL.setText(object.getType().getName());
+                    }else{
+                        typeTL.setText("-");
+                    }
                     idAnimalType = object.getType().getId().intValue();
                 }
             }

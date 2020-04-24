@@ -237,7 +237,7 @@ public class MasterAnimalUserFragment extends Fragment implements AnimalUserCont
         FragmentManager fragmentManager = getFragmentManager();
         FragmentTransaction transaction = fragmentManager.beginTransaction();
 
-        AnimalPreviewFragment fragment = AnimalPreviewFragment.newInstance(animal);
+        AnimalUserPreviewFragment fragment = AnimalUserPreviewFragment.newInstance(animal);
 
         fragment.setSharedElementEnterTransition(new MasterAnimalUserFragment.DetailsTransition());
         fragment.setEnterTransition(new Fade());

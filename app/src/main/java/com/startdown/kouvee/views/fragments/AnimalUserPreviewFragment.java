@@ -1,6 +1,7 @@
 package com.startdown.kouvee.views.fragments;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -16,9 +17,11 @@ import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
+import com.startdown.kouvee.contracts.animal.AnimalContract;
 import com.startdown.kouvee.contracts.animal_user.AnimalUserContract;
 import com.startdown.kouvee.models.animal.Animal;
 import com.startdown.kouvee.models.base.BaseResponse;
+import com.startdown.kouvee.presenters.AnimalPresenter;
 import com.startdown.kouvee.presenters.AnimalUserPresenter;
 import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.MessageBoxDialog;
@@ -90,14 +93,14 @@ public class AnimalUserPreviewFragment extends Fragment implements ParentActionH
     private void initView(){
 
         nameTV.setText(object.getName());
-        if(object.getSize()!=null) {
+        if(object.getSize()!=null){
             sizeTV.setText(String.valueOf(object.getSize().getName()));
-        }else{
+        } else{
             sizeTV.setText("-");
         }
-        if(object.getType()!=null) {
+        if(object.getType()!=null){
             typeTV.setText(String.valueOf(object.getType().getName()));
-        }else{
+        } else{
             typeTV.setText("-");
         }
         if(object.getBirthDate()!=null){
@@ -105,9 +108,7 @@ public class AnimalUserPreviewFragment extends Fragment implements ParentActionH
         } else {
             birthDateTV.setText("-");
         }
-
             userTV.setText(String.valueOf(object.getUser().getUsername()));
-
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
         loadingDialog = ProgressDialogAlert.create(getActivity());

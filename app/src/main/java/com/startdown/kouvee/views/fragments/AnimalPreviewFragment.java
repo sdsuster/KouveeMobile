@@ -19,11 +19,8 @@ import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.animal.AnimalContract;
 import com.startdown.kouvee.models.animal.Animal;
-import com.startdown.kouvee.models.animal_size.AnimalSize;
 import com.startdown.kouvee.models.base.BaseResponse;
-import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.presenters.AnimalPresenter;
-import com.startdown.kouvee.presenters.AnimalSizePresenter;
 import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.MessageBoxDialog;
 import com.startdown.kouvee.utils.ParentActionHandler;
@@ -111,6 +108,8 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
         }
         if(object.getUser()!=null){
             userTV.setText(String.valueOf(object.getUser().getUsername()));
+        }else{
+            userTV.setText("-");
         }
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
