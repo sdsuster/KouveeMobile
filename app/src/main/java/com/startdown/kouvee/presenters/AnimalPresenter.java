@@ -24,6 +24,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import static androidx.constraintlayout.widget.Constraints.TAG;
+
 public class AnimalPresenter implements AnimalContract.Presenter {
     AnimalService animalService = AnimalServiceProvider.getService();
     UserService userService = UserServiceProvider.getService();
@@ -43,6 +45,7 @@ public class AnimalPresenter implements AnimalContract.Presenter {
             @Override
             public void onResponse(Call<BaseResponse<List<Animal>>> call, Response<BaseResponse<List<Animal>>> response) {
                 if (response.isSuccessful()){
+                    Log.d(TAG, "onResponse: "+response.body().getData());
                     view.onReady(response.body());
                 }else {
                     view.onError("Gagal menarik data");

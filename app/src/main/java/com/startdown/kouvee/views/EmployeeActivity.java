@@ -50,8 +50,8 @@ public class EmployeeActivity extends AppCompatActivity {
     @BindView(R.id.add_fab)
     FloatingActionButton addFab;
 
-    ParentActionHandler fragmentActionHandler;
 
+    ParentActionHandler fragmentActionHandler;
     Fragment fragment;
 
     AlertDialog loadingDialog;

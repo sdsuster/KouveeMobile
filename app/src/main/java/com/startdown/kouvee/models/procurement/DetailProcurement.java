@@ -17,5 +17,6 @@ import lombok.NoArgsConstructor;
 public class DetailProcurement extends BaseEntity {
     private double priceAtTime;
     private Product product;
+    private Procurement procurement;
     private int totalItem;
 }

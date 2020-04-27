@@ -13,6 +13,7 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface ProductService {
     String path = "api/product";
@@ -33,4 +34,7 @@ public interface ProductService {
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<Product>>> search(@Path("keyword") String keyword);
+
+    @GET("api/product/supplier/page")
+    Call<BaseResponse<List<Product>>> getProductBySupplier(@Query("supplier") Long supplier);
 }

@@ -19,7 +19,7 @@ public class Procurement extends BaseEntity {
     private String noPO;
     private int totalProduct;
     private double total;
-    private boolean done;
+    private Boolean done;
     private Supplier supplier;
     private List<DetailProcurement> detailProcurementList;
 }

@@ -12,6 +12,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.AttributeSet;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
@@ -31,6 +32,7 @@ import com.startdown.kouvee.views.fragments.MasterServiceFragment;
 import com.startdown.kouvee.views.fragments.MasterSupplierFragment;
 import com.startdown.kouvee.views.fragments.MasterServicePriceFragment;
 import com.startdown.kouvee.views.fragments.ChangePasswordFragment;
+import com.startdown.kouvee.views.fragments.ProductTransactionFragment;
 import com.startdown.kouvee.views.fragments.ServiceTransactionFragment;
 
 
@@ -61,6 +63,10 @@ public class CustomerServiceActivity extends AppCompatActivity {
                     switch (item.getItemId()){
                         case R.id.service_transaction:{
                             fragment = new ServiceTransactionFragment();
+                            break;
+                        }
+                        case R.id.product_transaction:{
+                            fragment = new ProductTransactionFragment();
                             break;
                         }
                         case R.id.animal:{
@@ -129,7 +135,6 @@ public class CustomerServiceActivity extends AppCompatActivity {
 
 
     private void initView(){
-
         bottomAppBar.setNavigationOnClickListener(navigationOnClick);
         bottomAppBar.setOnMenuItemClickListener(menuItemClickListener);
 
@@ -174,7 +179,6 @@ public class CustomerServiceActivity extends AppCompatActivity {
             }
         });
     }
-
 
     View.OnClickListener navigationOnClick = new View.OnClickListener() {
         @Override
