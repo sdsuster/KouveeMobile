@@ -53,8 +53,8 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
     TextView telephoneTV;
     @BindView(R.id.birthDateTV)
     TextView birthDateTV;
-    @BindView(R.id.verifiedTV)
-    TextView verifiedTV;
+//    @BindView(R.id.verifiedTV)
+//    TextView verifiedTV;
     @BindView(R.id.updatedByTV)
     TextView updatedBYTV;
 
@@ -107,7 +107,7 @@ public class MemberPreviewFragment extends Fragment implements ParentActionHandl
             } else {
                 birthDateTV.setText("-");
             }
-            verifiedTV.setSelected(object.isVerified());
+//            verifiedTV.setSelected(object.isVerified());
             updatedBYTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));
             loadingDialog = ProgressDialogAlert.create(getActivity());
 
