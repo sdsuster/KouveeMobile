@@ -43,8 +43,16 @@ public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.ViewHolder
         Animal animal = animals.get(position);
         holder.nameTV.setText(animal.getName());
 //        holder.birthDateTV.setText(animal.getBirthDate());
-        holder.sizeTV.setText(animal.getSize().getName());
-        holder.typeTV.setText(animal.getType().getName());
+        if(animal.getSize() != null) {
+            holder.sizeTV.setText(animal.getSize().getName());
+        }else{
+            holder.sizeTV.setText("-");
+        }
+        if(animal.getType() != null) {
+            holder.typeTV.setText(animal.getType().getName());
+        }else{
+            holder.typeTV.setText("-");
+        }
         if(animal.getUser()!=null){
             holder.userTV.setText("Pemilik : " + animal.getUser().getUsername());
         }

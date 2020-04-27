@@ -1,9 +1,14 @@
 package com.startdown.kouvee.views.fragments;
 
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,15 +32,21 @@ import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.procurement.DetailProcurement;
 import com.startdown.kouvee.models.procurement.Procurement;
 import com.startdown.kouvee.presenters.ProcurementPresenter;
+import com.startdown.kouvee.utils.CurrencyID;
+import com.startdown.kouvee.utils.DownloadTask;
 import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.MessageBoxDialog;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.utils.ProgressDialogAlert;
+import com.startdown.kouvee.views.ProcurementCartActivity;
+import com.startdown.kouvee.views.ServiceCartActivity;
 import com.startdown.kouvee.views.adapter.DetailProcurementAdapter;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -59,10 +70,13 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
     TextView createdByTV;
     @BindView(R.id.updatedByTV)
     TextView updatedByTV;
+    @BindView(R.id.emptyText)
+    TextView emptyText;
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
 
     boolean ready;
+    boolean isRelease = true;
 
     public static final String ARG_PARAM1 = "object";
 
@@ -95,6 +109,7 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
         }
     }
 
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -119,8 +134,16 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
     }
 
     private void initView(){
-        noPOTV.setText(object.getNoPO());
-        totalTV.setText("Rp " + String.valueOf(object.getTotal()));
+        if(object.getNoPO()!=null) {
+            noPOTV.setTextColor(getResources().getColor(R.color.colorOnSurface));
+            noPOTV.setText(object.getNoPO());
+        }else{
+            isRelease = false;
+            customMenu();
+            noPOTV.setTextColor(Color.RED);
+            noPOTV.setText("Belum Rilis");
+        }
+        totalTV.setText(CurrencyID.format(object.getTotal()));
         totalProductTV.setText(String.valueOf(object.getTotalProduct()));
         supplierTTV.setText(String.valueOf(object.getSupplier().getTelephone()));
         supplierTV.setText(String.valueOf(object.getSupplier().getName()));
@@ -137,18 +160,68 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
 
     @Override
     public int customMenu() {
-        return R.menu.preview_action_procurement;
+        if (isRelease) {
+            return R.menu.preview_action_procurement;
+        }else{
+            return R.menu.preview_action_procurement_before_release;
+        }
     }
 
     @Override
     public void onMenuClick(MenuItem menuItem) {
         switch (menuItem.getItemId()){
+            case R.id.action_edit:{
+                if(object.getDone()){
+                    MessageBoxDialog alertDialog = MessageBoxDialog.builder(getContext())
+                            .setTitle("Pesanan Sudah Tiba")
+                            .setMessage("Pesanan yang sudah tiba tidak dapat diubah")
+                            .setButton(MessageBoxDialog.BUTTON_OK, "Tutup", view -> {
+
+                            }, getActivity().getResources().getColor(R.color.colorError))
+                            .setButton(MessageBoxDialog.BUTTON_NO, "Mengerti", view -> {
+
+                            });;
+                    alertDialog.create();
+                    alertDialog.show();
+                    break;
+                }else {
+                    Intent intent = new Intent(getActivity(), ProcurementCartActivity.class);
+                    intent.putExtra("idProcurement",object.getId());
+                    startActivityForResult(intent, 1);
+                    break;
+                }
+            }
             case R.id.action_verify:{
-                verify();
+                if(object.getDone()){
+                    MessageBoxDialog alertDialog = MessageBoxDialog.builder(getContext())
+                            .setTitle("Pesanan Sudah Tiba")
+                            .setMessage("Pesanan yang sudah tiba tidak dapat diubah")
+                            .setButton(MessageBoxDialog.BUTTON_OK, "Tutup", view -> {
+
+                            }, getActivity().getResources().getColor(R.color.colorError))
+                            .setButton(MessageBoxDialog.BUTTON_NO, "Mengerti", view -> {
+
+                            });;
+                    alertDialog.create();
+                    alertDialog.show();
+                    break;
+                }else {
+                    verify();
+                }
                 break;
             }
             case R.id.action_print:{
                 print();
+                break;
+            }
+            case R.id.action_cancel:{
+                cancelProcurement();
+                break;
+            }
+            case R.id.action_add:{
+                Intent intent = new Intent(getActivity(), ProcurementCartActivity.class);
+                intent.putExtra("idProcurement",object.getId());
+                startActivityForResult(intent, 1);
                 break;
             }
         }
@@ -156,46 +229,13 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
 
     @Override
     public void onClick(DetailProcurementAdapter.ViewHolder obj, DetailProcurement detailProcurement, int position) {
-//        FragmentManager fragmentManager = getFragmentManager();
-//        FragmentTransaction transaction = fragmentManager.beginTransaction();
-//
-//        ProductPreviewFragment fragment = ProductPreviewFragment.newInstance(product);
-//
-//        fragment.setSharedElementEnterTransition(new MasterProductFragment.DetailsTransition());
-//        fragment.setEnterTransition(new Fade());
-//        setExitTransition(new Fade());
-//        fragment.setSharedElementReturnTransition(new MasterProductFragment.DetailsTransition());
-//
-//        fragment.setAllowReturnTransitionOverlap(true);
-//
-//        transaction.addSharedElement(obj.nameTV, getString(R.string.product_name_transition));
-//        transaction.addSharedElement(obj.priceTV, getString(R.string.product_price_transition));
-//        transaction.addSharedElement(obj.stockTV, getString(R.string.product_stock_transition));
-//        transaction.addSharedElement(obj.supplierTV, getString(R.string.product_supplier_transition));
-//        transaction.replace(R.id.container,  fragment);
-//        transaction.addToBackStack(getTag());
-//        transaction.commit();
-//        actionMenuId = fragment.customMenu();
-//        fragmentParentAction = fragment;
+
     }
 
-    private void edit(){
-        getFragmentManager().beginTransaction()
-                .setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_left,
-                        R.anim.slide_out_right, R.anim.slide_in_right)
-                .replace(R.id.container, ProcurementFormFragment.newInstance(object, this))
-                .addToBackStack(null)
-                .commit();
-
-
-        BottomAppBar appBar = getActivity().findViewById(R.id.bar);
-        appBar.getMenu().clear();
-    }
-
-    private void delete(){
+    private void cancelProcurement(){
         MessageBoxDialog alertDialog = MessageBoxDialog.builder(getContext())
-                .setTitle("Menghapus Item")
-                .setMessage("Apakah Anda yakin ingin menghapus item ini?")
+                .setTitle("Pembatalan Pesanan")
+                .setMessage("Apakah Anda yakin ingin membatalkan pemesanan?")
                 .setButton(MessageBoxDialog.BUTTON_OK, "Yakin", view -> {
                     loadingDialog.show();
                     presenter.delete(object.getId());
@@ -223,7 +263,7 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
     }
 
     private void print(){
-
+        new DownloadTask(getContext(), "https://t-science-253809.appspot.com/kouvee/api/report/procurement/detail/"+object.getId());
     }
 
     @Override
@@ -237,7 +277,21 @@ public class ProcurementPreviewFragment extends Fragment implements ParentAction
             @Override
             public void run() {
                 skeleton.hide();
-                detailProcurementAdapter.setProducts(data.getData().getDetailProcurementList());
+                if(data.getData().getNoPO()!=null) {
+                    noPOTV.setTextColor(getResources().getColor(R.color.colorOnSurface));
+                    noPOTV.setText(data.getData().getNoPO());
+                }else{
+                    isRelease = false;
+                    customMenu();
+                    noPOTV.setTextColor(Color.RED);
+                    noPOTV.setText("Belum Rilis");
+                }
+                emptyText.setVisibility(View.GONE);
+                if(data.getData().getDetailProcurementList().size()!=0){
+                    detailProcurementAdapter.setProducts(data.getData().getDetailProcurementList());
+                }else{
+                    emptyText.setVisibility(View.VISIBLE);
+                }
             }
         }, ready?20:300);
     }

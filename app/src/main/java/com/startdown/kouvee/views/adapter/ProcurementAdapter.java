@@ -1,5 +1,8 @@
 package com.startdown.kouvee.views.adapter;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.view.ViewCompat;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
@@ -41,8 +45,19 @@ public class ProcurementAdapter extends RecyclerView.Adapter<ProcurementAdapter.
     @Override
     public void onBindViewHolder(@NonNull ProcurementAdapter.ViewHolder holder, int position) {
         Procurement procurement = procurements.get(position);
-        holder.noPOTV.setText(procurement.getNoPO());
+        if (procurement.getNoPO()!= null){
+            holder.noPOTV.setText(procurement.getNoPO());
+        }else{
+            holder.noPOTV.setTextColor(Color.RED);
+            holder.noPOTV.setText("Belum Rilis");
+        }
         holder.totalTV.setText(CurrencyID.format(procurement.getTotal()));
+        holder.statusTV.setVisibility(View.GONE);
+        if(procurement.getDone()){
+            holder.statusTV.setVisibility(View.VISIBLE);
+            holder.statusTV.setText("Sudah Tiba");
+        }
+
 
         holder.supplierTV.setText(procurement.getSupplier().getName());
         ViewCompat.setTransitionName(holder.noPOTV, String.valueOf(position) + "_text");
@@ -74,6 +89,8 @@ public class ProcurementAdapter extends RecyclerView.Adapter<ProcurementAdapter.
         public TextView noPOTV;
         @BindView(R.id.totalTV)
         public TextView totalTV;
+        @BindView(R.id.statusTV)
+        public TextView statusTV;
         @BindView(R.id.totalProductTV)
         public TextView totalProductTV;
         @BindView(R.id.supplierTV)

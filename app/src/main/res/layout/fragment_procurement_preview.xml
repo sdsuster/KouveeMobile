@@ -34,7 +34,6 @@
             android:orientation="vertical">
             <TextView
                 android:padding="@dimen/padding"
-                android:layout_marginTop="28dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
@@ -145,6 +144,16 @@
                 android:layout_height="match_parent"
                 android:clipChildren="false"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+            <TextView
+                android:id="@+id/emptyText"
+                android:layout_marginTop="26dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:visibility="gone"
+                android:text="Tidak ada data ditemukan"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"/>
+                />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

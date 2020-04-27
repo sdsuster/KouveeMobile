@@ -3,11 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.startdown.kouvee">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.CAMERA" />
-
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -17,7 +12,11 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:targetApi="m">
-        <activity android:name=".views.AddServiceCartActivity"></activity>
+        <activity android:name=".views.AddProductCartActivity"></activity>
+        <activity android:name=".views.ProductCartActivity" />
+        <activity android:name=".views.AddProcurementCartActivity" />
+        <activity android:name=".views.ProcurementCartActivity" />
+        <activity android:name=".views.AddServiceCartActivity" />
         <activity android:name=".views.ServiceCartActivity" />
         <activity android:name=".views.CustomerServiceActivity" />
         <activity android:name=".views.EmployeeActivity" />
@@ -48,5 +47,12 @@
                 android:resource="@xml/paths" />
         </provider>
     </application>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+    <uses-permission android:name="android.permission.INTERNET" />
 
 </manifest>
