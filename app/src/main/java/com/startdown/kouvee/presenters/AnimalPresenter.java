@@ -81,10 +81,12 @@ public class AnimalPresenter implements AnimalContract.Presenter {
 
     @Override
     public void update(Long id, AnimalRequest Animal) {
+        Log.d(TAG, "updateRequest: "+Animal);
         animalService.update(id, Animal).enqueue(new Callback<BaseResponse<Animal>>() {
             @Override
             public void onResponse(Call<BaseResponse<Animal>> call, Response<BaseResponse<Animal>> response) {
                 if(response.isSuccessful()){
+                    Log.d(TAG, "onResponse: "+response.body().getData());
                     view.onStoreUpdateReady(response.body());
                 }else {
                     view.onError("Gagal mengubah item.");

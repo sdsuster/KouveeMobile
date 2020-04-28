@@ -111,6 +111,8 @@ public class AnimalPreviewFragment extends Fragment implements ParentActionHandl
         }
         if(object.getUser()!=null){
             userTV.setText(String.valueOf(object.getUser().getUsername()));
+        }else {
+            userTV.setText("-");
         }
         createdByTV.setText(String.format("%s - %s", object.getCreatedBy(), Formatting.formatDate(object.getCreated())));
         updatedByTV.setText(String.format("%s - %s", object.getUpdatedBy(), Formatting.formatDate(object.getUpdated())));

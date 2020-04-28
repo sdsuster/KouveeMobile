@@ -55,6 +55,8 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import lombok.val;
 
+import static androidx.constraintlayout.widget.Constraints.TAG;
+
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link AnimalFormFragment#newInstance} factory method to
@@ -205,6 +207,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
                 User user = (User) adapterView.getItemAtPosition(i);
                 idUser = user.getId().intValue();
                 userTL.setText(user.getUsername());
+                Log.d(TAG, "onItemClick: "+idUser);
             }
         });
 
@@ -254,6 +257,7 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
             hideKeyboard();
             loadingDialog.show();
             if(isEdit){
+                Log.d(TAG, "submit: "+idUser);
                 presenter.update(this.object.getId(),
                         AnimalRequest.builder().name(name).size(idAnimalSize).type(idAnimalType).user(idUser).birthDate(date).build());
             }else {
@@ -301,9 +305,18 @@ public class AnimalFormFragment  extends Fragment implements  FormValidation, An
                         R.layout.dropdown_menu_popup_item3,
                         data.getData());
                 userTL.setAdapter(adapter);
-                if( object!= null) {
-                    userTL.setText(object.getUser().getUsername());
-                    idUser = object.getUser().getId().intValue();
+                if(object!=null)
+                {
+                    if(object.getUser()!=null){
+                        userTL.setText(object.getUser().getUsername());
+                    }else{
+                        userTL.setText("-");
+                    }
+                    if(object.getUser()!=null)
+                        idUser = object.getUser().getId().intValue();
+                    else{
+                        idUser = null;
+                    }
                 }
             }
         }, ready?20:300);
