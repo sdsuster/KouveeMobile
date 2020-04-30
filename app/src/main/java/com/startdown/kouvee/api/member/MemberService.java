@@ -35,7 +35,7 @@ public interface MemberService {
     @DELETE(path+"/{id}")
     Call<BaseResponse<User>> delete(@Path("id") Long id);
 
-    @GET(path+"/search/{keyword}")
+    @GET(path+"/member/{keyword}")
     Call<BaseResponse<List<User>>> search(@Path("keyword") String keyword);
 
     @PUT(changeRolePath+"/{id}/{role}")
