@@ -73,6 +73,7 @@ public class ProcurementCartAdapter extends RecyclerView.Adapter<ProcurementCart
 
         if(detailServiceCart.getProcurement().getNoPO()!= null){
             holder.deleteCart.setEnabled(false);
+            holder.editCart.setEnabled(false);
         }
 
     }
