@@ -10,7 +10,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TopAppBar.Surface"
-
         app:elevation="0dp">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -20,10 +19,8 @@
             app:menu="@menu/search_action_bar"
             app:layout_scrollFlags="scroll|snap"
             app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
-
         </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"

@@ -15,6 +15,7 @@ import java.util.List;
 public class ProductContract {
     public interface Presenter extends BasePresenter{
         void loadData();
+        void loadDataMinimum();
         void store(ProductRequest product, Uri img);
         void update(Long id, ProductRequest product, Uri img);
         void delete(Long id);

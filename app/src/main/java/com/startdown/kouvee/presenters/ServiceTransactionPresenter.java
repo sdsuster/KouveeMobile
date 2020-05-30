@@ -16,9 +16,14 @@ import com.startdown.kouvee.models.service.ServiceRequest;
 import com.startdown.kouvee.models.service_transaction.ServiceTransaction;
 import com.startdown.kouvee.models.user.UserRequest;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -110,6 +115,37 @@ public class ServiceTransactionPresenter implements ServiceTransactionContract.P
 
             @Override
             public void onFailure(Call<BaseResponse<Service>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
+    public void done(Long id) {
+        serviceTransactionService.done(id).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if(response.isSuccessful()){
+                    try {
+                        JSONObject jsonRes = new JSONObject(response.body().string());
+                        Boolean result = jsonRes.getBoolean("data");
+                        if(result){
+                            view.onDoneReady("Berhasil Ubah Status");
+                        } else {
+                            view.onError("Gagal Ubah Status");
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }else {
+                    view.onError("Gagal Ubah Status");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
                 view.onError(t.getLocalizedMessage());
             }
         });

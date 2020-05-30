@@ -7,6 +7,7 @@ import com.startdown.kouvee.models.service_transaction.ServiceTransaction;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -31,6 +32,9 @@ public interface ServiceTransactionService {
     Call<BaseResponse<Service>> update(@Path("id") Long id, @Body ServiceRequest request);
     @DELETE(path+"/{id}")
     Call<BaseResponse<Service>> delete(@Path("id") Long id);
+
+    @PUT(path+"/done/{id}")
+    Call<ResponseBody> done(@Path("id") Long id);
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<ServiceTransaction>>> search(@Path("keyword") String keyword);

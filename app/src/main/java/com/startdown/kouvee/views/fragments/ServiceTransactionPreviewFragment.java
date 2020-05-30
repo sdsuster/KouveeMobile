@@ -19,11 +19,13 @@ import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.service_price.ServicePriceContract;
+import com.startdown.kouvee.contracts.service_transaction.ServiceTransactionContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.detail_service_transaction.DetailServiceTransaction;
 import com.startdown.kouvee.models.service_price.ServicePrice;
 import com.startdown.kouvee.models.service_transaction.ServiceTransaction;
 import com.startdown.kouvee.presenters.ServicePricePresenter;
+import com.startdown.kouvee.presenters.ServiceTransactionPresenter;
 import com.startdown.kouvee.utils.CurrencyID;
 import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.MessageBoxDialog;
@@ -38,7 +40,7 @@ import butterknife.ButterKnife;
  * Use the {@link ServiceTransactionPreviewFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class ServiceTransactionPreviewFragment extends Fragment implements ParentActionHandler, ServicePriceContract.View{
+public class ServiceTransactionPreviewFragment extends Fragment implements ParentActionHandler, ServiceTransactionContract.View{
     private ServiceTransaction object;
     @BindView(R.id.no)
     TextView no;
@@ -64,6 +66,8 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
     TextView cashierName;
     @BindView(R.id.status)
     TextView status;
+    @BindView(R.id.done)
+    TextView done;
 
 
 
@@ -72,11 +76,11 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
 
     AlertDialog loadingDialog;
 
-    ServicePricePresenter presenter;
+    ServiceTransactionPresenter presenter;
 
     public ServiceTransactionPreviewFragment() {
         // Required empty public constructor
-        new ServicePricePresenter(this);
+        new ServiceTransactionPresenter(this);
     }
 
     public static ServiceTransactionPreviewFragment newInstance(ServiceTransaction serviceTransaction) {
@@ -124,6 +128,11 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
         totalPrice.setText(CurrencyID.format(object.getTotal()));
         csName.setText(object.getCustomerService().getName());
         cashierName.setText(object.getCashier() == null ? "-":object.getCashier().getName());
+        if(object.getDone()!=null){
+            done.setText(object.getDone()==true?"Selesai":"Belum selesai");
+        }else{
+            done.setText("Belum Selesai");
+        }
         status.setText(object.getTotalPayment()==0?"Belum Lunas":"Lunas");
         for (DetailServiceTransaction dpt:
                 object.getDetailServiceTransactionList()) {
@@ -154,18 +163,14 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
 
     @Override
     public int customMenu() {
-        return 0;
+        return R.menu.preview_action_service_transaction;
     }
 
     @Override
     public void onMenuClick(MenuItem menuItem) {
         switch (menuItem.getItemId()){
-            case R.id.action_delete:{
-                delete();
-                break;
-            }
-            case R.id.action_edit:{
-                edit();
+            case R.id.action_verify:{
+                done();
                 break;
             }
         }
@@ -184,13 +189,14 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
         appBar.getMenu().clear();
     }
 
-    private void delete(){
+    private void done(){
         MessageBoxDialog alertDialog = MessageBoxDialog.builder(getContext())
-                .setTitle("Menghapus Item")
-                .setMessage("Apakah Anda yakin ingin menghapus item ini?")
+                .setTitle("Status pengerjaan")
+                .setMessage("Apakah Anda yakin jasa layanan telah selesai?")
                 .setButton(MessageBoxDialog.BUTTON_OK, "Yakin", view -> {
                     loadingDialog.show();
-                    presenter.delete(object.getId());
+                    presenter.done(object.getId());
+//                    presenter.delete(object.getId());
                 }, getActivity().getResources().getColor(R.color.colorError))
                 .setButton(MessageBoxDialog.BUTTON_NO, "Tidak", view -> {
 
@@ -200,18 +206,24 @@ public class ServiceTransactionPreviewFragment extends Fragment implements Paren
     }
 
     @Override
-    public void setPresenter(ServicePricePresenter presenter) {
+    public void setPresenter(ServiceTransactionPresenter presenter) {
         this.presenter = presenter;
     }
 
-    @Override
-    public void onStoreUpdateReady(BaseResponse<ServicePrice> response) {
-//        this.object = response.getData();
-        initView();
-    }
+//    @Override
+//    public void onStoreUpdateReady(BaseResponse<ServicePrice> response) {
+////        this.object = response.getData();
+//        initView();
+//    }
+
+//    @Override
+//    public void onDeleteReady(BaseResponse<ServicePrice> response) {
+//        loadingDialog.dismiss();
+//        getFragmentManager().popBackStack();
+//    }
 
     @Override
-    public void onDeleteReady(BaseResponse<ServicePrice> response) {
+    public void onDoneReady(String msg) {
         loadingDialog.dismiss();
         getFragmentManager().popBackStack();
     }

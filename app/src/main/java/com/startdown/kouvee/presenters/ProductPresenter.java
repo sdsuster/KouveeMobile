@@ -61,6 +61,25 @@ public class ProductPresenter implements ProductContract.Presenter {
     }
 
     @Override
+    public void loadDataMinimum() {
+        productService.getMinimum().enqueue(new Callback<BaseResponse<List<Product>>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<List<Product>>> call, Response<BaseResponse<List<Product>>> response) {
+                if (response.isSuccessful()){
+                    view.onReady(response.body());
+                }else {
+                    view.onError("Gagal menarik data");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<List<Product>>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
     public void store(ProductRequest Product, Uri img) {
         productService.store(Product).enqueue(new Callback<BaseResponse<Product>>() {
             @Override

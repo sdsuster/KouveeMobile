@@ -33,6 +33,7 @@ import com.startdown.kouvee.views.fragments.MasterMemberFragment;
 import com.startdown.kouvee.views.fragments.MasterProcurementFragment;
 import com.startdown.kouvee.views.fragments.MasterProductFragment;
 import com.startdown.kouvee.views.fragments.MasterAnimalTypeFragment;
+import com.startdown.kouvee.views.fragments.MasterProductMinimumFragment;
 import com.startdown.kouvee.views.fragments.MasterServiceFragment;
 import com.startdown.kouvee.views.fragments.MasterSupplierFragment;
 import com.startdown.kouvee.views.fragments.MasterServicePriceFragment;
@@ -68,6 +69,10 @@ public class EmployeeActivity extends AppCompatActivity {
                         }
                         case R.id.product:{
                             fragment = new MasterProductFragment();
+                            break;
+                        }
+                        case R.id.productMinim:{
+                            fragment = new MasterProductMinimumFragment();
                             break;
                         }
                         case R.id.animal_type:{

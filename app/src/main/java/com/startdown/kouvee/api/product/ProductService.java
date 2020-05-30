@@ -24,6 +24,9 @@ public interface ProductService {
     @GET(path)
     Call<BaseResponse<List<Product>>> getAll();
 
+    @GET(path+"/minimum")
+    Call<BaseResponse<List<Product>>> getMinimum();
+
     @POST(path)
     Call<BaseResponse<Product>> store(@Body ProductRequest request);
 
