@@ -12,6 +12,9 @@ import android.view.MenuItem;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.startdown.kouvee.R;
+import com.startdown.kouvee.models.user.User;
+import com.startdown.kouvee.utils.ParentActionHandler;
+import com.startdown.kouvee.views.fragments.HomeFragment;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -22,6 +25,9 @@ public class UserActivity extends AppCompatActivity {
     BottomNavigationView bottomNavigationView;
 
     ActionBar toolbar;
+
+    ParentActionHandler fragmentActionHandler;
+    Fragment fragment;
 
 
     @Override
@@ -37,20 +43,32 @@ public class UserActivity extends AppCompatActivity {
 
     private void initView(){
         bottomNavigationView.setOnNavigationItemSelectedListener(navigationItemSelectedListener);
+
+        fragment =  new HomeFragment();
+        getSupportFragmentManager().beginTransaction()
+                .add(R.id.container, fragment, "parent")
+                .commit();
     }
 
-    BottomNavigationView.OnNavigationItemSelectedListener navigationItemSelectedListener = new BottomNavigationView.OnNavigationItemSelectedListener() {
+    BottomNavigationView.OnNavigationItemSelectedListener navigationItemSelectedListener =  new BottomNavigationView.OnNavigationItemSelectedListener() {
         @Override
         public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+            Fragment fragment = null;
             switch (item.getItemId()){
                 case R.id.kouvee:{
-                    setFragment(KouveeShopFragment.create());
+                    fragment = new HomeFragment();
                     break;
                 }
                 case R.id.tools:{
                     
                     break;
                 }
+            }
+            if(fragment != null){
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.container, fragment, "parent")
+                        .commit();
+                UserActivity.this.fragment = fragment;
             }
             return true;
         }

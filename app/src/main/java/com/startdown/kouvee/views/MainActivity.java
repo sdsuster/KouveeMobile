@@ -49,8 +49,13 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
 //            startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
 //            finish();
             if (response.isSuccessful()){
-                startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
-                finish();
+                if(response.body().getData().getRole().isCustomer()){
+                    startActivity(new Intent(MainActivity.this, UserActivity.class));
+                    finish();
+                }else{
+                    startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
+                    finish();
+                }
             }else if(response.code()==401){
                 message.setVisibility(View.VISIBLE);
                 message.setTextColor(Color.RED);
