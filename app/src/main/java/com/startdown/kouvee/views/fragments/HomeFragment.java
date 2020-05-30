@@ -22,9 +22,11 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.startdown.kouvee.R;
+import com.startdown.kouvee.contracts.home.HomeContract;
 import com.startdown.kouvee.contracts.product.ProductContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
+import com.startdown.kouvee.presenters.HomePresenter;
 import com.startdown.kouvee.presenters.ProductPresenter;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.ParentActionHandler;
@@ -37,14 +39,14 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import lombok.NonNull;
 
-public class HomeFragment extends Fragment implements ProductContract.View, OnAdapterItemClickListener<ProductUserAdapter.ViewHolder, Product> {
+public class HomeFragment extends Fragment implements HomeContract.View, OnAdapterItemClickListener<ProductUserAdapter.ViewHolder, Product> {
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
 
 
     MaterialToolbar toolbar;
 
-    ProductPresenter presenter;
+    HomePresenter presenter;
 
     ProductUserAdapter productAdapter;
 
@@ -84,7 +86,7 @@ public class HomeFragment extends Fragment implements ProductContract.View, OnAd
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
 
-        new ProductPresenter(this);
+        new HomePresenter(this);
     }
 
 
@@ -151,7 +153,7 @@ public class HomeFragment extends Fragment implements ProductContract.View, OnAd
     }
 
     @Override
-    public void setPresenter(ProductPresenter presenter) {
+    public void setPresenter(HomePresenter presenter) {
         this.presenter = presenter;
     }
 
