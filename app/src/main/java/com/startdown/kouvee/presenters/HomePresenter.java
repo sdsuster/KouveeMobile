@@ -2,9 +2,12 @@ package com.startdown.kouvee.presenters;
 
 import com.startdown.kouvee.api.product.ProductService;
 import com.startdown.kouvee.api.product.ProductServiceProvider;
+import com.startdown.kouvee.api.service_price.ServicePriceService;
+import com.startdown.kouvee.api.service_price.ServicePriceServiceProvider;
 import com.startdown.kouvee.contracts.home.HomeContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
+import com.startdown.kouvee.models.service_price.ServicePrice;
 
 import java.util.List;
 
@@ -14,6 +17,7 @@ import retrofit2.Response;
 
 public class HomePresenter implements HomeContract.Presenter {
     ProductService productService = ProductServiceProvider.getService();
+    ServicePriceService servicePriceService = ServicePriceServiceProvider.getService();
 
     HomeContract.View view;
 
@@ -28,7 +32,7 @@ public class HomePresenter implements HomeContract.Presenter {
             @Override
             public void onResponse(Call<BaseResponse<List<Product>>> call, Response<BaseResponse<List<Product>>> response) {
                 if (response.isSuccessful()){
-                    view.onReady(response.body());
+                    view.onReadyProduct(response.body());
                 }else {
                     view.onError("Gagal menarik data");
                 }
@@ -42,7 +46,27 @@ public class HomePresenter implements HomeContract.Presenter {
     }
 
     @Override
+    public void loadDataService() {
+        servicePriceService.getAll().enqueue(new Callback<BaseResponse<List<ServicePrice>>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<List<ServicePrice>>> call, Response<BaseResponse<List<ServicePrice>>> response) {
+                if (response.isSuccessful()){
+                    view.onReadyService(response.body());
+                }else {
+                    view.onError("Gagal menarik data");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<List<ServicePrice>>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
     public void start() {
         loadDataProduct();
+        loadDataService();
     }
 }

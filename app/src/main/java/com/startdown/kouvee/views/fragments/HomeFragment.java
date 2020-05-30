@@ -26,12 +26,15 @@ import com.startdown.kouvee.contracts.home.HomeContract;
 import com.startdown.kouvee.contracts.product.ProductContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
+import com.startdown.kouvee.models.service_price.ServicePrice;
 import com.startdown.kouvee.presenters.HomePresenter;
 import com.startdown.kouvee.presenters.ProductPresenter;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.views.adapter.ProductAdapter;
 import com.startdown.kouvee.views.adapter.ProductUserAdapter;
+import com.startdown.kouvee.views.adapter.ServicePriceAdapter;
+import com.startdown.kouvee.views.adapter.ServicePriceUserAdapter;
 
 import java.util.List;
 
@@ -39,9 +42,12 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import lombok.NonNull;
 
-public class HomeFragment extends Fragment implements HomeContract.View, OnAdapterItemClickListener<ProductUserAdapter.ViewHolder, Product> {
+public class HomeFragment extends Fragment implements HomeContract.View, OnAdapterItemClickListener<ProductUserAdapter.ViewHolder, Product>{
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
+
+    @BindView(R.id.recyclerView2)
+    RecyclerView recyclerView2;
 
 
     MaterialToolbar toolbar;
@@ -50,7 +56,9 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
 
     ProductUserAdapter productAdapter;
 
-    RecyclerViewSkeletonScreen skeleton;
+    ServicePriceUserAdapter servicePriceUserAdapter;
+
+    RecyclerViewSkeletonScreen skeleton,skeleton2;
 
     MenuItem searchMenuItem;//////
 
@@ -124,23 +132,46 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
         recyclerView.setLayoutManager(horizontalLayoutManager);
         recyclerView.setAdapter(productAdapter);
         skeleton();
+
+        this.servicePriceUserAdapter = new ServicePriceUserAdapter();
+        LinearLayoutManager horizontalLayoutManager2
+                = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
+        recyclerView2.setLayoutManager(horizontalLayoutManager2);
+        recyclerView2.setAdapter(servicePriceUserAdapter);
+        skeleton2();
     }
 
 
     private void skeleton(){
-
         skeleton = Skeleton.bind(recyclerView).adapter(productAdapter)
                 .load(R.layout.product_user_card)
                 .show();
     }
 
+    private void skeleton2(){
+        skeleton2 = Skeleton.bind(recyclerView).adapter(productAdapter)
+                .load(R.layout.service_price_user_card)
+                .show();
+    }
+
     @Override
-    public void onReady(final BaseResponse<List<Product>> data) {
+    public void onReadyProduct(final BaseResponse<List<Product>> data) {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
                 skeleton.hide();
                 productAdapter.setProducts(data.getData());
+            }
+        }, ready?20:300);
+    }
+
+    @Override
+    public void onReadyService(final BaseResponse<List<ServicePrice>> data) {
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                skeleton.hide();
+                servicePriceUserAdapter.setServicePrices(data.getData());
             }
         }, ready?20:300);
     }
