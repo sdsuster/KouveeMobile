@@ -13,6 +13,8 @@ import com.startdown.kouvee.presenters.ServiceTransactionPresenter;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
+
 public class ServiceTransactionContract {
     public interface Presenter extends BasePresenter{
         void loadData();
@@ -22,6 +24,7 @@ public class ServiceTransactionContract {
         void search(String keyword);
         void loadDataAnimal();
         void next(Animal animal);
+        void done(Long id);
 
         void next(Animal animal, UserRequest userRequest);
     }
@@ -29,6 +32,7 @@ public class ServiceTransactionContract {
         default void onReady(BaseResponse<List<ServiceTransaction>> list){}
         default void onStoreUpdateReady(BaseResponse<Service> response){}
         default void onDeleteReady(BaseResponse<Service> response){}
+        default void onDoneReady(String msg){}
         default void onReadyAnimals(BaseResponse<List<Animal>> list){}
         default void onSubmitReady(BaseResponse<ServiceCart> cart){}
         void onError(String msg);

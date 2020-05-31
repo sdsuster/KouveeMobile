@@ -35,6 +35,11 @@
                     android:id="@+id/product">
                 </item>
                 <item
+                    android:title="Produk Hampir Habis"
+                    android:icon="@drawable/ic_product_black_24dp"
+                    android:id="@+id/productMinim">
+                </item>
+                <item
                     android:title="Layanan"
                     android:icon="@drawable/ic_service_black_24dp"
                     android:id="@+id/service">

@@ -161,9 +161,22 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/AppTheme.TextCardComponentTitle"
                 android:alpha=".6"
-                android:text="Status"/>
+                android:text="Status Pembayaran"/>
             <TextView
                 android:id="@+id/status"
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"/>
+            <TextView
+                android:padding="@dimen/padding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/AppTheme.TextCardComponentTitle"
+                android:alpha=".6"
+                android:text="Status Pengerjaan"/>
+            <TextView
+                android:id="@+id/done"
                 android:padding="@dimen/padding"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

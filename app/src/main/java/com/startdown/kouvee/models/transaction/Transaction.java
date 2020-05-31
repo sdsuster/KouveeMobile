@@ -39,4 +39,6 @@ public class Transaction extends BaseEntity {
     private User customerService;
 
     private double total;
+
+    private Boolean done;
 }
