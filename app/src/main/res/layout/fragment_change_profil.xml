@@ -6,27 +6,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/colorBackground"
     tools:context=".views.fragments.ChangeProfilFragment">
-
-
-    <com.google.android.material.appbar.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="@style/AppTheme.TopAppBar.Surface"
-        app:elevation="0dp">
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:title="Ubah Profil"
-            app:layout_scrollFlags="scroll|snap"
-            app:titleTextAppearance="@style/AppTheme.TopAppBar.TextStyle">
-
-        </com.google.android.material.appbar.MaterialToolbar>
-    </com.google.android.material.appbar.AppBarLayout>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="@dimen/mediumPadding"
         android:layout_marginBottom="?attr/actionBarSize"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
         <LinearLayout
@@ -34,9 +16,32 @@
             android:layout_height="match_parent"
             android:gravity="center_horizontal"
             android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:background="@color/colorDialogBackground"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pengaturan"
+                    android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
+                    android:textStyle="bold"
+                    />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ubah Profil"
+                android:padding="@dimen/mediumPadding"
+                android:layout_margin="8dp"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                />
             <ImageView
                 android:id="@+id/photo"
                 android:layout_width="100dp"
+                android:padding="@dimen/mediumPadding"
                 android:layout_height="100dp"
                 android:layout_gravity="center"/>
 
@@ -83,6 +88,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/mediumMargin"
+                android:padding="@dimen/mediumPadding"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 app:counterEnabled="true"
                 app:counterMaxLength="20"
@@ -97,6 +103,7 @@
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:padding="@dimen/mediumPadding"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 android:hint="@string/birthDate">
 
@@ -113,7 +120,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/mediumMargin"
-
+                android:padding="@dimen/mediumPadding"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 app:counterEnabled="true"
                 app:counterMaxLength="20"
@@ -130,6 +137,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/mediumMargin"
+                android:padding="@dimen/mediumPadding"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 app:counterEnabled="true"
                 app:counterMaxLength="150"
@@ -150,6 +158,22 @@
                 android:layout_marginTop="@dimen/largeMargin"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:text="@string/save"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keluar Dari Akun ini?"
+                android:padding="@dimen/mediumPadding"
+                android:layout_margin="8dp"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/logOutBTN"
+                android:layout_width="match_parent"
+                android:layout_height="?actionBarSize"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="@dimen/largeMargin"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:text="Logout"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

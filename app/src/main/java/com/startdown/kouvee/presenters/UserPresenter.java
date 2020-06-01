@@ -3,6 +3,8 @@ package com.startdown.kouvee.presenters;
 import android.net.Uri;
 import android.util.Log;
 
+import com.startdown.kouvee.api.AuthService.AuthService;
+import com.startdown.kouvee.api.AuthService.AuthServiceProvider;
 import com.startdown.kouvee.api.file.FileService;
 import com.startdown.kouvee.api.file.FileServiceProvider;
 import com.startdown.kouvee.api.user.UserService;
@@ -33,6 +35,7 @@ import static androidx.constraintlayout.widget.Constraints.TAG;
 public class UserPresenter implements UserContract.Presenter {
     UserService userService = UserServiceProvider.getService();
     FileService fileService = FileServiceProvider.getService();
+    AuthService authService = AuthServiceProvider.getService();
     UserContract.View view;
 
     public UserPresenter(UserContract.View view) {
@@ -55,6 +58,26 @@ public class UserPresenter implements UserContract.Presenter {
             @Override
             public void onFailure(Call<BaseResponse<List<User>>> call, Throwable t) {
                 view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
+    public void loadDataMe() {
+        authService.refresh().enqueue(new Callback<BaseResponse<User>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
+                if(response.isSuccessful()){
+                    view.onStoreUpdateReady(response.body());
+                }else {
+                    view.onError("Gagal membuat data baru");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+
             }
         });
     }

@@ -67,18 +67,16 @@ public class UserActivity extends AppCompatActivity {
                     fragment = new HistoryFragment();
                     break;
                 }
-                case R.id.service_customer:{
+                case R.id.service_customer: {
                     fragment = new ServiceUserFragment();
+                    break;
+                }
                 case R.id.animal_user:{
                     fragment = new MasterAnimalUserFragment();
                     break;
                 }
                 case R.id.profile:{
                     fragment = new ChangeProfilFragment();
-                    break;
-                }
-                case R.id.tools:{
-
                     break;
                 }
             }

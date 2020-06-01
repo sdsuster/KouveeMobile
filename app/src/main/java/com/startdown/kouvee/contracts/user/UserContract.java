@@ -15,6 +15,7 @@ import java.util.List;
 public class UserContract {
     public interface Presenter extends BasePresenter{
         void loadData();
+        void loadDataMe();
         void store(UserRequest user);
         void update(Long id, UserRequest user);
         void delete(Long id);
