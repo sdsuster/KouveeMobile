@@ -40,4 +40,7 @@ public interface ProductService {
 
     @GET("api/product/supplier/page")
     Call<BaseResponse<List<Product>>> getProductBySupplier(@Query("supplier") Long supplier);
+
+    @GET(path+"/page")
+    Call<BaseResponse<List<Product>>> getAllSorting(@Query("sortBy") String sortBy,  @Query("orderBy") String orderBy);
 }

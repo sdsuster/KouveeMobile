@@ -49,11 +49,11 @@ public class MainActivity extends AppCompatActivity implements SampleContract.Vi
 //            startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
 //            finish();
             if (response.isSuccessful()){
-                if(response.body().getData().getRole().isCustomer()){
-                    startActivity(new Intent(MainActivity.this, UserActivity.class));
+                if(response.body().getData().getRole().isOwner() || response.body().getData().getRole().isOwner() || response.body().getData().getRole().isCustomerService() || response.body().getData().getRole().isCashier()){
+                    startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
                     finish();
                 }else{
-                    startActivity(new Intent(MainActivity.this, CustomerServiceActivity.class));
+                    startActivity(new Intent(MainActivity.this, UserActivity.class));
                     finish();
                 }
             }else if(response.code()==401){

@@ -15,6 +15,8 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
+
 public interface ProductTransactionService {
     String path = "api/transaction/product";
 
@@ -34,6 +36,9 @@ public interface ProductTransactionService {
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<ProductTransaction>>> search(@Path("keyword") String keyword);
+
+    @GET(path+"/history")
+    Call<BaseResponse<List<ProductTransaction>>> getByDate(@Query("start") String start, @Query("end") String end);
 }
 
 

@@ -1,11 +1,15 @@
 package com.startdown.kouvee.views.adapter;
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
@@ -21,9 +25,13 @@ import java.util.List;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 
+import static androidx.constraintlayout.widget.Constraints.TAG;
+
 public class ProductTransactionAdapter extends RecyclerView.Adapter<ProductTransactionAdapter.ViewHolder>{
     List<ProductTransaction> productTransaction;
     OnAdapterItemClickListener<ProductTransactionAdapter.ViewHolder, ProductTransaction> onAdapterItemClickListener;
+
+    Context context;
 
     public ProductTransactionAdapter(OnAdapterItemClickListener<ProductTransactionAdapter.ViewHolder, ProductTransaction> onAdapterItemClickListener){
         this.onAdapterItemClickListener = onAdapterItemClickListener;
@@ -34,7 +42,7 @@ public class ProductTransactionAdapter extends RecyclerView.Adapter<ProductTrans
     public ProductTransactionAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater layoutInflater = LayoutInflater.from(parent.getContext());
         View view = layoutInflater.inflate(R.layout.product_transaction_card, parent, false);
-
+        context = parent.getContext();
         return new ProductTransactionAdapter.ViewHolder(view);
     }
 
@@ -43,6 +51,14 @@ public class ProductTransactionAdapter extends RecyclerView.Adapter<ProductTrans
         ProductTransaction productTransaction = this.productTransaction.get(position);
         holder.nameTV.setText(productTransaction.getNo());
         holder.priceTV.setText(CurrencyID.format(productTransaction.getTotal()));
+        Log.d(TAG, "onBindViewHolder: "+"masukuk");
+        if(productTransaction.getTotalPayment()>productTransaction.getTotal()){
+            holder.statusTV.setText("Lunas");
+            holder.statusTV.setBackground(ContextCompat.getDrawable(context, R.drawable.rounded_done_info));
+        }else{
+            holder.statusTV.setText("Belum Lunas");
+            holder.statusTV.setBackground(ContextCompat.getDrawable(context, R.drawable.rounded_negative_info));
+        }
         holder.layout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -67,6 +83,8 @@ public class ProductTransactionAdapter extends RecyclerView.Adapter<ProductTrans
         public TextView nameTV;
         @BindView(R.id.priceTV)
         public TextView priceTV;
+        @BindView(R.id.statusTV)
+        public TextView statusTV;
 
         @BindView(R.id.layout)
         public MaterialCardView layout;

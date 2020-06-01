@@ -37,5 +37,31 @@
             android:layout_height="wrap_content"
             android:textColor="@color/colorPrimary"
             android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/paymentTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:padding="4dp"
+                android:background="@drawable/rounded_done_info"
+                android:textColor="#FFFF"
+                android:textSize="12dp"/>
+            <TextView
+                android:id="@+id/statusTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"
+                android:padding="4dp"
+                android:background="@drawable/rounded_done_info"
+                android:textColor="#FFFF"
+                android:textSize="12dp"/>
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
