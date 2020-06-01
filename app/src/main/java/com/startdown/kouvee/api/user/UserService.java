@@ -38,4 +38,7 @@ public interface UserService {
 
     @PUT(path+"/password")
     Call<ResponseBody> changePassword(@Body ChangePasswordRequest request);
+
+    @PUT(path)
+    Call<BaseResponse<User>> update(@Body UserRequest request);
 }

@@ -1,5 +1,7 @@
 package com.startdown.kouvee.contracts.user;
 
+import android.net.Uri;
+
 import com.startdown.kouvee.contracts.base.BasePresenter;
 import com.startdown.kouvee.contracts.base.BaseView;
 import com.startdown.kouvee.models.base.BaseResponse;
@@ -18,6 +20,7 @@ public class UserContract {
         void delete(Long id);
         void search(String keyword);
         void changePassword(ChangePasswordRequest request);
+        void update(UserRequest user, Uri img);
     }
     public  interface View extends BaseView<UserPresenter>{
         default void onReady(BaseResponse<List<User>> list){};
