@@ -13,6 +13,7 @@ public class HomeContract {
     public interface Presenter extends BasePresenter {
         void loadDataProduct();
         void loadDataService();
+        void sortDataProduct(String sort);
     }
     public  interface View extends BaseView<HomePresenter> {
         default void onReadyProduct(BaseResponse<List<Product>> list){};

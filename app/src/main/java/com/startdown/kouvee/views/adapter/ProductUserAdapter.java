@@ -45,6 +45,7 @@ public class ProductUserAdapter extends RecyclerView.Adapter<ProductUserAdapter.
         Product product = products.get(position);
         holder.priceTV.setText(CurrencyID.format(product.getPrice()));
         holder.nameTV.setText(product.getName());
+        holder.stockTV.setText("Stok : " + product.getStock());
         ViewCompat.setTransitionName(holder.nameTV, String.valueOf(position) + "_text");
         ViewCompat.setTransitionName(holder.priceTV, String.valueOf(position) + "_price");
         if (product.getPhotoUrl() != null && !product.getPhotoUrl().equalsIgnoreCase("")) {
@@ -78,6 +79,8 @@ public class ProductUserAdapter extends RecyclerView.Adapter<ProductUserAdapter.
         public TextView nameTV;
         @BindView(R.id.priceTV)
         public TextView priceTV;
+        @BindView(R.id.stockTV)
+        public TextView stockTV;
         @BindView(R.id.layout)
         public MaterialCardView layout;
 

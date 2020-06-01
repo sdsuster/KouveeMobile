@@ -15,6 +15,7 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface ServiceTransactionService {
     String path = "api/transaction/service";
@@ -38,4 +39,10 @@ public interface ServiceTransactionService {
 
     @GET(path+"/search/{keyword}")
     Call<BaseResponse<List<ServiceTransaction>>> search(@Path("keyword") String keyword);
+
+    @GET(path+"/history")
+    Call<BaseResponse<List<ServiceTransaction>>> getByDate(@Query("start") String start, @Query("end") String end);
+
+    @GET(path+"/user")
+    Call<BaseResponse<List<ServiceTransaction>>> getByUser();
 }

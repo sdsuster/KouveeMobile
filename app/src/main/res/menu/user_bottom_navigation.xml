@@ -3,7 +3,6 @@
     <item android:title="Kouvee" android:icon="@drawable/ic_home_black_24dp" android:id="@+id/kouvee"></item>
     <item android:title="Hewan" android:icon="@drawable/ic_pets_black_24dp" android:id="@+id/animal_user"></item>
     <item android:title="Transaksi" android:icon="@drawable/ic_history_black_24dp" android:id="@+id/history_transaction"></item>
+    <item android:title="Transaksi Layanan" android:icon="@drawable/ic_format_list_numbered_black_24dp" android:id="@+id/service_customer"></item>
     <item android:title="Profil" android:icon="@drawable/ic_person_black_24dp" android:id="@+id/profile"></item>
-    <item android:title="Alat" android:icon="@drawable/ic_build_black_24dp" android:id="@+id/tools"></item>
-
 </menu>

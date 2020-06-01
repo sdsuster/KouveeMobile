@@ -1,5 +1,7 @@
 package com.startdown.kouvee.presenters;
 
+import android.util.Log;
+
 import com.startdown.kouvee.api.product.ProductService;
 import com.startdown.kouvee.api.product.ProductServiceProvider;
 import com.startdown.kouvee.api.service_price.ServicePriceService;
@@ -14,6 +16,8 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+import static androidx.constraintlayout.widget.Constraints.TAG;
 
 public class HomePresenter implements HomeContract.Presenter {
     ProductService productService = ProductServiceProvider.getService();
@@ -32,6 +36,42 @@ public class HomePresenter implements HomeContract.Presenter {
             @Override
             public void onResponse(Call<BaseResponse<List<Product>>> call, Response<BaseResponse<List<Product>>> response) {
                 if (response.isSuccessful()){
+                    view.onReadyProduct(response.body());
+                }else {
+                    view.onError("Gagal menarik data");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<List<Product>>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+            }
+        });
+    }
+
+    @Override
+    public void sortDataProduct(String sort) {
+        String sortBy = "";
+        String orderBy = "";
+        if(sort.equalsIgnoreCase("harga tertinggi")){
+            sortBy = "price";
+            orderBy = "desc";
+        }else if(sort.equalsIgnoreCase("harga terendah")){
+            sortBy = "price";
+            orderBy = "asc";
+        }else if(sort.equalsIgnoreCase("stok terbanyak")){
+            sortBy = "stock";
+            orderBy = "desc";
+        }else if(sort.equalsIgnoreCase("stok tersedikit")){
+            sortBy = "stock";
+            orderBy = "asc";
+        }
+        Log.d(TAG, "sortBy apa: "+sortBy);
+        productService.getAllSorting(sortBy,orderBy).enqueue(new Callback<BaseResponse<List<Product>>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<List<Product>>> call, Response<BaseResponse<List<Product>>> response) {
+                if (response.isSuccessful()){
+                    Log.d(TAG, "onResponse: "+response.body().getData());
                     view.onReadyProduct(response.body());
                 }else {
                     view.onError("Gagal menarik data");

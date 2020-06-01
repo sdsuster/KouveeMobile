@@ -8,6 +8,10 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
@@ -36,6 +40,7 @@ import com.startdown.kouvee.views.adapter.ProductUserAdapter;
 import com.startdown.kouvee.views.adapter.ServicePriceAdapter;
 import com.startdown.kouvee.views.adapter.ServicePriceUserAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
@@ -48,6 +53,9 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
 
     @BindView(R.id.recyclerView2)
     RecyclerView recyclerView2;
+
+    @BindView(R.id.sort)
+    Spinner sort;
 
 
     MaterialToolbar toolbar;
@@ -112,6 +120,7 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
                     public void run() {
                         initRecyclerView();
                         initView(view);
+                        initSpinner();
                         ready = true;
                     }
                 });
@@ -141,6 +150,30 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
         skeleton2();
     }
 
+    private void initSpinner(){
+        List<String> list = new ArrayList<String>();
+        list.add("harga tertinggi");
+        list.add("harga terendah");
+        list.add("stok terbanyak");
+        list.add("stok tersedikit");
+        ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(getContext(),
+                android.R.layout.simple_spinner_item, list);
+        dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        sort.setAdapter(dataAdapter);
+
+
+        sort.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                presenter.sortDataProduct(parent.getItemAtPosition(position).toString());
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
+    }
 
     private void skeleton(){
         skeleton = Skeleton.bind(recyclerView).adapter(productAdapter)
