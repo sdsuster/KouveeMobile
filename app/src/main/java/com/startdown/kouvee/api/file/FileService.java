@@ -2,6 +2,7 @@ package com.startdown.kouvee.api.file;
 
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
+import com.startdown.kouvee.models.user.User;
 
 import java.util.Map;
 
@@ -23,4 +24,8 @@ public interface FileService {
     @Multipart
     @POST(path+"/product/{id}")
     Call<BaseResponse<Product>> productImage(@Path("id") Long id, @Part MultipartBody.Part photo);
+
+    @Multipart
+    @POST(path+"/user")
+    Call<BaseResponse<User>> userImage(@Part MultipartBody.Part photo);
 }

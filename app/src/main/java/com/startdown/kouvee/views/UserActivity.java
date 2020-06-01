@@ -14,7 +14,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.utils.ParentActionHandler;
+import com.startdown.kouvee.views.fragments.ChangeProfilFragment;
 import com.startdown.kouvee.views.fragments.HomeFragment;
+import com.startdown.kouvee.views.fragments.MasterAnimalUserFragment;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -59,8 +61,16 @@ public class UserActivity extends AppCompatActivity {
                     fragment = new HomeFragment();
                     break;
                 }
+                case R.id.animal_user:{
+                    fragment = new MasterAnimalUserFragment();
+                    break;
+                }
+                case R.id.profile:{
+                    fragment = new ChangeProfilFragment();
+                    break;
+                }
                 case R.id.tools:{
-                    
+
                     break;
                 }
             }
