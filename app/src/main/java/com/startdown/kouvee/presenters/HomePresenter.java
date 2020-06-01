@@ -6,10 +6,13 @@ import com.startdown.kouvee.api.product.ProductService;
 import com.startdown.kouvee.api.product.ProductServiceProvider;
 import com.startdown.kouvee.api.service_price.ServicePriceService;
 import com.startdown.kouvee.api.service_price.ServicePriceServiceProvider;
+import com.startdown.kouvee.api.service_transaction.ServiceTransactionService;
+import com.startdown.kouvee.api.service_transaction.ServiceTransactionServiceProvider;
 import com.startdown.kouvee.contracts.home.HomeContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
 import com.startdown.kouvee.models.service_price.ServicePrice;
+import com.startdown.kouvee.models.service_transaction.ServiceTransaction;
 
 import java.util.List;
 
@@ -22,6 +25,7 @@ import static androidx.constraintlayout.widget.Constraints.TAG;
 public class HomePresenter implements HomeContract.Presenter {
     ProductService productService = ProductServiceProvider.getService();
     ServicePriceService servicePriceService = ServicePriceServiceProvider.getService();
+    ServiceTransactionService serviceTransactionService = ServiceTransactionServiceProvider.getService();
 
     HomeContract.View view;
 
@@ -105,8 +109,29 @@ public class HomePresenter implements HomeContract.Presenter {
     }
 
     @Override
+    public void loadDataServiceTransaction() {
+        serviceTransactionService.getAll().enqueue(new Callback<BaseResponse<List<ServiceTransaction>>>() {
+            @Override
+            public void onResponse(Call<BaseResponse<List<ServiceTransaction>>> call, Response<BaseResponse<List<ServiceTransaction>>> response) {
+                if (response.isSuccessful()){
+                    view.onReadyServiceTransaction(response.body());
+                }else {
+                    view.onError("Gagal menarik data.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<BaseResponse<List<ServiceTransaction>>> call, Throwable t) {
+                view.onError(t.getLocalizedMessage());
+
+            }
+        });
+    }
+
+    @Override
     public void start() {
         loadDataProduct();
         loadDataService();
+        loadDataServiceTransaction();
     }
 }

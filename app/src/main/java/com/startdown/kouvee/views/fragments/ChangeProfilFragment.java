@@ -41,6 +41,8 @@ import com.startdown.kouvee.utils.Formatting;
 import com.startdown.kouvee.utils.InputValidatorHelper;
 import com.startdown.kouvee.utils.ParentActionHandler;
 import com.startdown.kouvee.utils.ProgressDialogAlert;
+import com.startdown.kouvee.utils.Session;
+import com.startdown.kouvee.views.MainActivity;
 import com.startdown.kouvee.views.PhotoUtilityActivity;
 
 import java.io.File;
@@ -57,11 +59,13 @@ import static android.app.Activity.RESULT_OK;
 public class ChangeProfilFragment extends Fragment implements FormValidation, ParentActionHandler, UserContract.View {
     private static final String ARG_PARAM1 = "object";
 
-    @BindView(R.id.toolbar)
-    MaterialToolbar materialToolbar;
+
 
     @BindView(R.id.saveBTN)
     MaterialButton saveBTN;
+
+    @BindView(R.id.logOutBTN)
+    MaterialButton logOutBTN;
 
 //    @BindView(R.id.emailTV)
 //    TextView emailTV;
@@ -145,20 +149,6 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
             }
         });
 
-        AppCompatActivity activity  =((AppCompatActivity)getActivity());
-        activity.setSupportActionBar(materialToolbar);
-        // add back arrow to toolbar
-        if (activity.getSupportActionBar() != null){
-            activity.getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            activity.getSupportActionBar().setDisplayShowHomeEnabled(true);
-        }
-        materialToolbar.setNavigationOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                getFragmentManager().popBackStack();
-            }
-        });
-
         birthDateTL.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -174,6 +164,14 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
                         Log.d("ivana",dateBirth.toString());
                     }
                 });
+            }
+        });
+
+        logOutBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+
+            public void onClick(View view) {
+                logout();
             }
         });
 
@@ -300,6 +298,12 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
                 .show();
     }
 
+    private void logout(){
+        Session.logout();
+        startActivity(new Intent(getContext(), MainActivity.class));
+    }
+
+
     @Override
     public void onSuccess(String msg) {
         reset();
@@ -318,6 +322,7 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
     public void onResume() {
         super.onResume();
         presenter.start();
+        presenter.loadDataMe();
     }
     @Override
     public void onHiddenChanged(boolean hidden) {
@@ -331,6 +336,7 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
     @Override
     public void onStoreUpdateReady(BaseResponse<User> response) {
         this.object = response.getData();
+        loadingDialog.dismiss();
         initView();
     }
 

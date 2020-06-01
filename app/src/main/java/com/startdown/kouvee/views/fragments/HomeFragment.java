@@ -31,6 +31,7 @@ import com.startdown.kouvee.contracts.product.ProductContract;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.product.Product;
 import com.startdown.kouvee.models.service_price.ServicePrice;
+import com.startdown.kouvee.models.service_transaction.ServiceTransaction;
 import com.startdown.kouvee.presenters.HomePresenter;
 import com.startdown.kouvee.presenters.ProductPresenter;
 import com.startdown.kouvee.utils.OnAdapterItemClickListener;
@@ -39,6 +40,7 @@ import com.startdown.kouvee.views.adapter.ProductAdapter;
 import com.startdown.kouvee.views.adapter.ProductUserAdapter;
 import com.startdown.kouvee.views.adapter.ServicePriceAdapter;
 import com.startdown.kouvee.views.adapter.ServicePriceUserAdapter;
+import com.startdown.kouvee.views.adapter.ServiceTransaction2Adapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,6 +56,9 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
     @BindView(R.id.recyclerView2)
     RecyclerView recyclerView2;
 
+    @BindView(R.id.recyclerView3)
+    RecyclerView recyclerView3;
+
     @BindView(R.id.sort)
     Spinner sort;
 
@@ -65,6 +70,8 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
     ProductUserAdapter productAdapter;
 
     ServicePriceUserAdapter servicePriceUserAdapter;
+
+    ServiceTransaction2Adapter serviceTransactionAdapter;
 
     RecyclerViewSkeletonScreen skeleton,skeleton2;
 
@@ -148,6 +155,11 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
         recyclerView2.setLayoutManager(horizontalLayoutManager2);
         recyclerView2.setAdapter(servicePriceUserAdapter);
         skeleton2();
+
+        this.serviceTransactionAdapter = new ServiceTransaction2Adapter();
+        recyclerView3.setLayoutManager(new LinearLayoutManager(getContext()));
+        recyclerView3.setAdapter(serviceTransactionAdapter);
+
     }
 
     private void initSpinner(){
@@ -194,6 +206,16 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
             public void run() {
                 skeleton.hide();
                 productAdapter.setProducts(data.getData());
+            }
+        }, ready?20:300);
+    }
+
+    @Override
+    public void onReadyServiceTransaction(final BaseResponse<List<ServiceTransaction>> data) {
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                serviceTransactionAdapter.setServicePrices(data.getData());
             }
         }, ready?20:300);
     }
