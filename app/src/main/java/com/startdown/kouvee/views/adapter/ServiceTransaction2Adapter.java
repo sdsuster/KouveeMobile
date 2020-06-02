@@ -48,7 +48,7 @@ public class ServiceTransaction2Adapter extends RecyclerView.Adapter<ServiceTran
                 serviceTransaction.getAnimal().getSize().getName(),
                 serviceTransaction.getMember() == null ? serviceTransaction.getName() : serviceTransaction.getMember().getName()));
         holder.priceTV.setText(CurrencyID.format(serviceTransaction.getTotal()));
-        if(serviceTransaction.getTotalPayment()>0)){
+        if(serviceTransaction.getTotalPayment()>0){
             holder.paymentTV.setText("Lunas");
             holder.paymentTV.setBackground(ContextCompat.getDrawable(context, R.drawable.rounded_done_info));
         }else{
