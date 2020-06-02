@@ -46,7 +46,7 @@
                         android:layout_height="wrap_content"
                         android:padding="8dp"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
-                        android:hint="mulai">
+                        android:hint="Mulai">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/startDate"
