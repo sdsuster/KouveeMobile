@@ -4,11 +4,20 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.iid.InstanceIdResult;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.startdown.kouvee.api.AuthService.AuthService;
 import com.startdown.kouvee.api.AuthService.AuthServiceProvider;
 import com.startdown.kouvee.models.base.BaseResponse;
 import com.startdown.kouvee.models.user.User;
 import com.startdown.kouvee.models.user.UserRequest;
+
+import java.io.IOException;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -40,6 +49,30 @@ public class Session {
                     public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
                         if (response.isSuccessful()){
                             fetchUser(response);
+                            FirebaseInstanceId.getInstance().getInstanceId()
+                                    .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<InstanceIdResult> task) {
+                                            if(task.isSuccessful()){
+                                                String token = task.getResult().getToken();
+                                                authService.sendToken(token).enqueue(new Callback<BaseResponse<User>>() {
+                                                    @Override
+                                                    public void onResponse(Call<BaseResponse<User>> call, Response<BaseResponse<User>> response) {
+
+                                                    }
+
+                                                    @Override
+                                                    public void onFailure(Call<BaseResponse<User>> call, Throwable t) {
+
+                                                    }
+                                                });
+                                            }else {
+                                                if(task.getException() != null){
+                                                    task.getException().printStackTrace();
+                                                }
+                                            }
+                                        }
+                                    });
                             callback.onResponse(call, response);
                         }else{
                             callback.onResponse(call, response);
@@ -100,6 +133,15 @@ public class Session {
     public static User getUser() {
         return user;
     }
-    public static void logout(){ clearToken(); }
+    public static void logout(){
+
+        try {
+            FirebaseInstanceId.getInstance().deleteInstanceId();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        clearToken();
+    }
 
 }

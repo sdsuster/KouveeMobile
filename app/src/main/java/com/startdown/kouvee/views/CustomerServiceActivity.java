@@ -90,6 +90,11 @@ public class CustomerServiceActivity extends AppCompatActivity {
                             finish();
                             break;
                         }
+                        case R.id.cMode:{
+                            startActivity(new Intent(CustomerServiceActivity.this, UserActivity.class));
+                            finish();
+                            break;
+                        }
                     }
                     if(item.getItemId() == R.id.animal){
                         idIcon = R.drawable.ic_add_black_24dp;

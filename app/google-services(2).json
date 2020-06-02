@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "775966033775",
+    "firebase_url": "https://kouveep3l-k1.firebaseio.com",
+    "project_id": "kouveep3l-k1",
+    "storage_bucket": "kouveep3l-k1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:775966033775:android:b0be229519d29e7c3b8a9a",
+        "android_client_info": {
+          "package_name": "com.startdown.kouvee"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "775966033775-37eb9osumfmct4m6lhjnueh6mvg83vi2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAH1Bp4b9yB0t2sIhxmtCI2YLmuasyiY-w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "775966033775-37eb9osumfmct4m6lhjnueh6mvg83vi2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

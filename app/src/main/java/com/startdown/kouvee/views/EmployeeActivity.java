@@ -120,6 +120,11 @@ public class EmployeeActivity extends AppCompatActivity {
                             finish();
                             break;
                         }
+                        case R.id.cMode:{
+                            startActivity(new Intent(EmployeeActivity.this, UserActivity.class));
+                            finish();
+                            break;
+                        }
                     }
                     if(fragment != null){
                         getSupportFragmentManager().beginTransaction()

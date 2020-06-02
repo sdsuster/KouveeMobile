@@ -3,6 +3,8 @@ package com.startdown.kouvee.views.fragments;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Picture;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -28,6 +30,8 @@ import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.squareup.picasso.MemoryPolicy;
+import com.squareup.picasso.NetworkPolicy;
 import com.squareup.picasso.Picasso;
 import com.startdown.kouvee.R;
 import com.startdown.kouvee.contracts.user.UserContract;
@@ -191,7 +195,16 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
             addressTL.getEditText().setText(object.getAddress());
             telephoneTL.getEditText().setText(object.getTelephone());
             if (object.getPhotoUrl() != null && !object.getPhotoUrl().equalsIgnoreCase("")) {
-                Picasso.get().load(Formatting.getServerImgUrl(object.getPhotoUrl())).into(photoUser);
+                if(selectedImage == null){
+                    Picasso.get().load(Formatting.getServerImgUrl(object.getPhotoUrl()))
+                            .memoryPolicy(MemoryPolicy.NO_CACHE)
+                            .networkPolicy(NetworkPolicy.NO_CACHE).into(photoUser);
+                }else{
+
+                    Picasso.get().load(selectedImage)
+                            .resize(500, 500).
+                            centerCrop().into(photoUser);
+                }
             } else {
                 Picasso.get().load(R.drawable.ic_image_black_24dp).into(photoUser);
             }
@@ -275,6 +288,7 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
             hideKeyboard();
             loadingDialog.show();
             presenter.update(UserRequest.builder().name(name).address(address).telephone(telephone).build(), selectedImage);
+
         }
     }
 
@@ -352,8 +366,6 @@ public class ChangeProfilFragment extends Fragment implements FormValidation, Pa
                         String path = data.getStringExtra(PhotoUtilityActivity.RESPONSE_STR);
                         if (path != null || !path.isEmpty()) {
                             selectedImage = Uri.fromFile(new File(path));
-                            Picasso.get().load(selectedImage).resize(500, 500).
-                                    centerCrop().into(photoUser);
                         }
 
                     }

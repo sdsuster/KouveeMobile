@@ -47,6 +47,11 @@
                     android:id="@+id/ownerMode">
                 </item>
                 <item
+                    android:title="Customer"
+                    android:icon="@drawable/ic_person_black_24dp"
+                    android:id="@+id/cMode">
+                </item>
+                <item
                     android:title="Ubah Password"
                     android:icon="@drawable/ic_lock_outline_black_24dp"
                     android:id="@+id/changePassword">
