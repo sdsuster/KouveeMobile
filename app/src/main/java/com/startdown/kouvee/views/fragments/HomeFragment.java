@@ -164,10 +164,10 @@ public class HomeFragment extends Fragment implements HomeContract.View, OnAdapt
 
     private void initSpinner(){
         List<String> list = new ArrayList<String>();
-        list.add("harga tertinggi");
-        list.add("harga terendah");
-        list.add("stok terbanyak");
-        list.add("stok tersedikit");
+        list.add("Harga Tertinggi");
+        list.add("Harga Terendah");
+        list.add("Stok Terbanyak");
+        list.add("Stok Tersedikit");
         ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(getContext(),
                 android.R.layout.simple_spinner_item, list);
         dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

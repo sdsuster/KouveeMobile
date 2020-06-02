@@ -82,7 +82,7 @@ xmlns:android="http://schemas.android.com/apk/res/android">
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tentang kami"
+            android:text="Tentang Kami"
             android:layout_margin="8dp"
             android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
         <TextView
